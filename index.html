@@ -461,7 +461,18 @@ button,a,input,select{touch-action:manipulation}
 .product-info{padding:13px 12px}
 .product-bottom{flex-wrap:wrap}
 }
-</style><style>#orbit[aria-pressed="false"]{background:#231913;color:#fff2db}#lab .exp-controls button{min-height:44px;touch-action:manipulation}#lab .layer-btn{touch-action:manipulation}</style></head><body><noscript><style>.troca,.search,.cart-button,.lab-section,#quick,.header nav a:last-child{display:none!important}</style><div style="text-align:center;padding:10px;background:#ffdc71">Prévia do cardápio. O 3D precisa de JavaScript. Abra o arquivo no Chrome ou Safari.</div></noscript><a class="skip" href="#cardapio">Ir para o cardápio</a>
+</style><style>#orbit[aria-pressed="false"]{background:#231913;color:#fff2db}#lab .exp-controls button{min-height:44px;touch-action:manipulation}#lab .layer-btn{touch-action:manipulation}</style><style>
+#lab.waiting .lab-section{display:none}
+#preview{width:min(92vw,600px);max-width:100%;margin:auto;text-align:center;padding:16px;color:#fff2da}
+#preview img{width:100%;height:min(48dvh,420px);object-fit:contain;border-radius:20px}
+#preview button,#studio button{min-height:44px;padding:10px 18px;background:#ffca44;color:#291606;border:0;border-radius:24px;font-weight:700;cursor:pointer}
+#lens{clear:both;overflow:hidden;border-radius:16px;cursor:zoom-in;margin:12px auto}
+#lens.active{touch-action:none;cursor:move}
+#lens img{user-select:none;-webkit-user-drag:none}
+#studio footer{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;background:none;padding:0}
+#studio footer button:disabled{opacity:.45}
+#studio footer button:focus-visible,#lens:focus-visible{outline:3px solid white}
+</style></head><body><noscript><style>.troca,.search,.cart-button,.lab-section,#quick,.header nav a:last-child{display:none!important}</style><div style="text-align:center;padding:10px;background:#ffdc71">Prévia do cardápio. O 3D precisa de JavaScript. Abra o arquivo no Chrome ou Safari.</div></noscript><a class="skip" href="#cardapio">Ir para o cardápio</a>
 <header class="header"><div class="header-inner">
 <a class="marca" href="#inicio" aria-label="Brasa Smash Burger">
 <svg viewBox="0 0 52 52" aria-hidden="true"><path fill="currentColor" d="M25 1c3 11-13 15-9 28-5-2-6-7-6-10C-4 36 10 51 26 51c17 0 30-18 15-37 0 6-3 9-6 10C39 15 32 5 25 1Z"/><g stroke="#fff4de" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M16 33q10-11 20 0M15 38h22M18 43h16"/></g></svg>
@@ -492,11 +503,13 @@ button,a,input,select{touch-action:manipulation}
 </div>
 </div>
 </section>
-<dialog id="lab" aria-label="Brasa Lab em 3D"><div class="labbar"><span id="status3d" role="status">Brasa Lab • 3D</span><button id="voltar" type="button">Fechar ×</button></div><div class="lab-section"><section id="experiencia" class="experience" aria-labelledby="exp-heading"><div class="exp-head"><div><div class="section-kicker">Brasa Lab</div><h2 id="exp-heading">Por dentro do smash</h2><p>Gire o burger, descubra cada camada e escolha o seu favorito antes de pedir.</p></div><span class="exp-label">GIRO 360°</span></div><div class="exp-grid"><div class="exp-view"><span class="exp-watermark">BRASA® / LAB 01</span><div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
+<dialog id="lab" aria-label="Brasa Lab em 3D"><div class="labbar"><span id="status3d" role="status">Brasa Lab • 3D</span><button id="voltar" type="button">Fechar ×</button></div><div id="preview" hidden><img alt=""><p></p><button type="button" hidden>Tentar de novo</button></div><div class="lab-section"><section id="experiencia" class="experience" aria-labelledby="exp-heading"><div class="exp-head"><div><div class="section-kicker">Brasa Lab</div><h2 id="exp-heading">Por dentro do smash</h2><p>Gire o burger, descubra cada camada e escolha o seu favorito antes de pedir.</p></div><span class="exp-label">GIRO 360°</span></div><div class="exp-grid"><div class="exp-view"><span class="exp-watermark">BRASA® / LAB 01</span><div class="mist" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="optics" role="group" aria-label="Zoom"><button type="button" id="far" aria-label="Diminuir zoom">−</button><button id="zoom-value" type="button" aria-label="Restaurar zoom">100%</button><button id="near" type="button" aria-label="Ampliar">+</button></div><canvas id="burger3d" tabindex="0" aria-label="Modelo tridimensional de hambúrguer. Arraste ou use as setas para girar."></canvas><span class="exp-help">← ARRASTE PARA GIRAR →</span></div><div class="exp-data"><select id="exp-select" class="exp-select" aria-label="Escolher hambúrguer"></select><div class="section-kicker">Conheça por dentro</div><h3 id="exp-title" class="exp-title"></h3><p id="exp-description" class="exp-description"></p><dialog id="studio" aria-label="Duplo Brasa em detalhe" style="margin:auto;background:radial-gradient(ellipse,#734127,#1c1511 72%);color:white;border:1px solid #ffffff33;border-radius:24px;padding:20px;width:min(92vw,610px);text-align:center">
 <form method="dialog"><button style="float:right;background:#382920;color:white;border:1px solid #ffffff44;border-radius:24px;padding:9px 16px;cursor:pointer">Fechar ×</button></form>
-<img alt="Duplo Brasa com dois discos de carne, cheddar, cebola e brioche com gergelim" style="display:block;width:100%;height:min(59vh,500px);object-fit:contain;filter:drop-shadow(0 18px 12px #10070299)">
-<strong>Duplo Brasa</strong> · Imagem ilustrativa</dialog>
+<div id="lens" tabindex="0" aria-label="Amplie a foto e use as setas para mover"><img draggable="false" alt="Duplo Brasa com dois discos de carne, cheddar, cebola e brioche com gergelim" style="display:block;width:100%;height:min(59vh,500px);object-fit:contain;filter:drop-shadow(0 18px 12px #10070299)">
+</div><strong>Duplo Brasa</strong> · Imagem ilustrativa
+<footer><button aria-label="Reduzir foto">−</button><button aria-label="Restaurar tamanho da foto">100%</button><button aria-label="Ampliar foto">+</button></footer>
+<small id="lens-tip">Toque na foto para ampliar</small></dialog>
 <div class="exp-controls"><button type="button" id="orbit" aria-pressed="false">Giro livre 3D</button><button type="button" id="spin">Pausar giro</button><button id="studio-open" type="button" aria-haspopup="dialog" style="color:#ffca9d">Ver em detalhe</button><button id="exp-explode" aria-pressed="false" type="button">Separar camadas</button><button id="exp-reset" type="button">↺ Reiniciar</button></div><div id="exp-ingredients" class="exp-ingredients" aria-label="Ingredientes"></div><p id="exp-detail" class="exp-detail" aria-live="polite">Toque em um ingrediente para conhecer os detalhes.</p><div class="exp-buy"><strong id="exp-price"></strong><button id="exp-add" class="primary-button" type="button">Adicionar à sacola +</button></div><p class="exp-small">Arraste ou use as setas para girar. Use + e − para o zoom. O giro livre permite inclinar o lanche.</p></div></div></section></div></dialog><section class="menu-shell" id="cardapio" aria-labelledby="menu-title"><div class="menu-head"><div><div class="section-kicker">Da chapa pra você</div><h2 id="menu-title">Cardápio</h2></div><label class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span class="sr-only" style="position:absolute;clip:rect(0,0,0,0)">Buscar no cardápio</span><input id="search" type="search" placeholder="Buscar no cardápio" autocomplete="off"></label></div><nav class="categories" aria-label="Categorias do cardápio" id="categories"></nav><div class="menu-grid" id="menu-grid" aria-live="polite"><article class="product"><div class="product-photo gourmet" data-item="brasa-classico"><img data-still="brasa-classico" src="brasa-v6/foto-1.jpeg" alt=""></div><div class="product-info"><div class="product-tag">O queridinho</div><h3>Brasa Clássico</h3><p>Pão brioche, smash 100 g, queijo prato, picles e molho da casa.</p><span class="price">R$ 23,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="duplo-brasa"><img data-still="duplo-brasa" src="brasa-v6/foto-0.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Mais pedido</div><h3>Duplo Brasa</h3><p>Dois discos de carne, cheddar cremoso, cebola tostada e molho especial.</p><span class="price">R$ 31,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="bacon-mel"><img data-still="bacon-mel" src="brasa-v6/foto-2.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Agridoce</div><h3>Bacon &amp; Mel</h3><p>Dois discos de carne, bacon crocante, queijo e cebola caramelizada.</p><span class="price">R$ 34,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="portobello"><img data-still="portobello" src="brasa-v6/foto-3.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Sem carne</div><h3>Portobello Melt</h3><p>Cogumelo grelhado, queijo, rúcula e molho de ervas no brioche.</p><span class="price">R$ 29,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="combo-duplo"><img data-still="combo-duplo" src="brasa-v6/foto-4.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Vai completo</div><h3>Combo Duplo Brasa</h3><p>Duplo Brasa, batata palito e bebida lata 350 ml.</p><span class="price">R$ 43,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="combo-bacon"><img data-still="combo-bacon" src="brasa-v6/foto-5.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Favorito da casa</div><h3>Combo Bacon &amp; Mel</h3><p>Bacon & Mel, batata palito e bebida lata 350 ml.</p><span class="price">R$ 47,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="batata-cheddar"><img data-still="batata-cheddar" src="brasa-v6/foto-6.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Para dividir</div><h3>Batata com cheddar</h3><p>Batata dourada com cheddar cremoso e farofa de bacon.</p><span class="price">R$ 19,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="onion-rings"><img data-still="onion-rings" src="brasa-v6/foto-7.jpeg" alt=""></div><div class="product-info"><div class="product-tag">Crocante</div><h3>Anéis de cebola</h3><p>Porção de anéis empanados, acompanha molho da casa.</p><span class="price">R$ 17,90</span></div></article><article class="product"><div class="product-photo gourmet" data-item="refri"><img data-still="refri" src="brasa-v6/foto-8.jpeg" alt=""></div><div class="product-info"><div class="product-tag">350 ml</div><h3>Refrigerante lata</h3><p>Consulte os sabores disponíveis no estabelecimento.</p><span class="price">R$ 6.00</span></div></article><article class="product"><div class="product-photo gourmet" data-item="milkshake"><img data-still="milkshake" src="brasa-v6/foto-9.jpeg" alt=""></div><div class="product-info"><div class="product-tag">300 ml</div><h3>Milk-shake de chocolate</h3><p>Bebida cremosa de chocolate com cobertura.</p><span class="price">R$ 16,90</span></div></article></div><div class="empty-state" id="empty-state" style="display: none;">Nenhum item encontrado. <button id="clear-search">Limpar filtros</button> Tente outra busca.</div></section></main><footer class="footer"><strong>BRASA</strong><p>Cardápio demonstrativo. As imagens foram geradas por IA. Os preços são ilustrativos e os pedidos não são enviados.</p><a href="#inicio">Voltar ao topo ↑</a></footer>
 <div class="overlay" id="overlay"></div><aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true"><div class="cart-head"><h2 id="cart-title">Sua sacola</h2><button class="close-button" id="close-cart" aria-label="Fechar sacola">×</button></div><div class="cart-items" id="cart-items"><div class="cart-empty">Sua sacola está vazia.<br>Escolha algo gostoso no cardápio.</div></div><div class="cart-total"><span>Total</span><span id="cart-total">R$&nbsp;0,00</span></div><button class="primary-button checkout" id="checkout">Revisar pedido</button><p class="cart-help">Simulação sem envio ou cobrança.</p></aside><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-card"><h2 id="modal-title">Resumo do pedido</h2><p>Simulação do cardápio. Nenhum pedido será enviado e não haverá cobrança.</p><button class="primary-button" id="modal-close">Voltar à sacola</button></div></div>
 <script>
@@ -537,22 +550,35 @@ let carregar;
 function baixarLab(){
  if(!carregar)carregar=new Promise((resolve,reject)=>{
   const js=document.createElement('script');
-  js.src='brasa-v6/lab.js?v=7';js.onload=resolve;js.onerror=reject;
+  js.src='brasa-v6/lab.js?v=8';js.onload=resolve;js.onerror=reject;
   document.head.append(js);
  });
  return carregar;
 }
 const lab=document.querySelector('#lab');
-let launch,origin;
+let launch,origin,attempt=0;
+const preview=lab.querySelector('#preview');
+preview.querySelector('button').onclick=()=>origin.click();
+lab.addEventListener('close',()=>{attempt++});
+
 document.addEventListener('click',async e=>{
  const button=e.target.closest('[data-exp]');if(!button)return;
  e.preventDefault();origin=button;
+ const ticket=++attempt;
  lab.showModal();lab.scrollTop=0;document.body.style.overflow='hidden';
  if(!launch){
  const status=document.getElementById('status3d');
  status.textContent='Carregando 3D…';
- try{await baixarLab();if(!lab.open)return;if(!launch)launch=initLab();status.textContent='Brasa Lab • 3D'}
- catch(err){carregar=null;status.textContent='Falha ao carregar. Feche e tente de novo.';return}
+ lab.classList.add('waiting');
+ preview.hidden=false;
+ preview.querySelector('button').hidden=true;
+ const product=products.find(p=>p.id===button.dataset.exp);
+ preview.querySelector('img').src=fotografias[product.id];
+ preview.querySelector('img').alt=product.name;
+ preview.querySelector('p').textContent=product.name+' · '+money(product.price);
+ try{await baixarLab();if(!lab.open||ticket!==attempt)return;if(!launch)launch=initLab();
+ preview.hidden=true;lab.classList.remove('waiting');status.textContent='Brasa Lab • 3D'}
+ catch(err){if(ticket!==attempt)return;carregar=null;preview.querySelector('button').hidden=false;status.textContent='3D indisponível';return}
 }
  launch(button.dataset.exp);
 });
@@ -626,5 +652,54 @@ document.addEventListener('keydown',e=>{
  if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
  if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 },true);
+})();
+</script><script>
+(()=>{
+ const lens=document.querySelector('#lens'),photo=lens.querySelector('img');
+ const studio=document.querySelector('#studio');
+ const [minus,reset,plus]=studio.querySelectorAll('footer button');
+ let scale=1,x=0,y=0,drag;
+ function display(value){
+  scale=Math.max(1,Math.min(3,value));
+  const bound=(v,size)=>Math.sign(v)*Math.min(Math.abs(v),size*(scale-1)/2);
+  x=bound(x,lens.clientWidth);y=bound(y,lens.clientHeight);
+  photo.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+  lens.classList.toggle('active',scale>1);
+  minus.disabled=scale===1;plus.disabled=scale===3;
+  reset.textContent=scale*100+'%';
+  document.querySelector('#lens-tip').textContent=scale>1?'Arraste para explorar ou use as setas':'Toque na foto para ampliar';
+ }
+ minus.onclick=()=>display(scale-.5);
+ plus.onclick=()=>display(scale+.5);
+ reset.onclick=()=>display(1);
+ studio.addEventListener('close',()=>{drag=null;display(1)});
+ lens.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  lens.setPointerCapture(e.pointerId);
+  drag={id:e.pointerId,a:e.clientX,b:e.clientY,x,y};
+ };
+ lens.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.a,dy=e.clientY-drag.b;
+  if(Math.hypot(dx,dy)>5)drag.moved=true;
+  if(scale>1&&drag.moved){x=drag.x+dx;y=drag.y+dy;display(scale)}
+ };
+ lens.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  if(!drag.moved){
+   const box=lens.getBoundingClientRect();
+   x=box.left+box.width/2-e.clientX;y=box.top+box.height/2-e.clientY;
+   display(scale===1?2:1);
+  }
+  drag=null;
+ };
+ lens.onpointercancel=()=>drag=null;
+ lens.onkeydown=e=>{
+  const steps={ArrowLeft:[32,0],ArrowRight:[-32,0],ArrowUp:[0,32],ArrowDown:[0,-32]};
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();display(scale===1?2:1)}
+  else if(steps[e.key]&&scale>1){e.preventDefault();x+=steps[e.key][0];y+=steps[e.key][1];display(scale)}
+ };
+ window.addEventListener('resize',()=>{if(studio.open)display(scale)});
+ display(1);
 })();
 </script></body></html>
