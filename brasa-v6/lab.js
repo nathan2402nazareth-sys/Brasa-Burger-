@@ -26,8 +26,11 @@ $('studio-open').onclick=()=>{
  pic.src=studioShots[id];pic.alt=title+' em detalhe';dlg.showModal();
 };
 function setup(newId){yaw=-.65;pitch=.29;setZoom(1);id=newId;selected=-1;const p=products.find(p=>p.id===id);let y=0;layers=recipes[id].map((type,i)=>{let l={type,y,h:heights[type],i};y+=l.h*.88;return l});const mid=y/2;layers.forEach(l=>l.y-=mid);mesh=[];layers.forEach(l=>layerMesh(l.type,l.i));$('exp-select').value=id;$('exp-title').textContent=p.name;$('exp-description').textContent=p.description;$('exp-price').textContent=money(p.price);$('exp-detail').textContent='Toque em um ingrediente para conhecer os detalhes.';renderLayers();request()}
-function renderLayers(){$('exp-ingredients').replaceChildren();[...layers].reverse().forEach(l=>{let btn=document.createElement('button');btn.type='button';btn.className='layer-btn';btn.setAttribute('aria-pressed',String(l.i===selected));let dot=document.createElement('span');dot.className='layer-dot';dot.style.background=buns[l.type][1];btn.append(dot,document.createTextNode(buns[l.type][0]));btn.onclick=()=>{selected=selected===l.i?-1:l.i;if(selected>=0){setMode(1);$('exp-detail').textContent=buns[l.type][2]}else{$('exp-detail').textContent='Toque em um ingrediente para conhecer os detalhes.'}renderLayers();request()};$('exp-ingredients').append(btn)})}
-function setMode(t){document.querySelector(".exp-view").classList.toggle("layers-open",!!t);target=t;$('exp-assembled').setAttribute('aria-pressed',String(!t));$('exp-explode').setAttribute('aria-pressed',String(!!t));if(!t){selected=-1;$('exp-detail').textContent='Toque em um ingrediente para conhecer os detalhes.';renderLayers()}request()}
+function renderLayers(){$('exp-ingredients').replaceChildren();[...layers].reverse().forEach(l=>{let btn=document.createElement('button');btn.type='button';btn.className='layer-btn';btn.setAttribute('aria-pressed',String(l.i===selected));let dot=document.createElement('span');dot.className='layer-dot';dot.style.background=buns[l.type][1];btn.append(dot,document.createTextNode(buns[l.type][0]));btn.onclick=()=>{selected=selected===l.i?-1:l.i;if(selected>=0){setMode(1);$('exp-detail').textContent=buns[l.type][2]}else{setMode(0)}
+ if(selected>=0)renderLayers();
+ $('exp-ingredients').children[layers.length-1-l.i].focus({preventScroll:true});
+ request()};$('exp-ingredients').append(btn)})}
+function setMode(t){document.querySelector(".exp-view").classList.toggle("layers-open",!!t);target=t;$('exp-explode').textContent=t?'Juntar camadas':'Separar camadas';$('exp-explode').setAttribute('aria-pressed',String(!!t));if(!t){selected=-1;$('exp-detail').textContent='Toque em um ingrediente para conhecer os detalhes.';renderLayers()}request()}
 function project(v,dy,scale,w,h){let [x,y,z]=v;y+=dy;let c=Math.cos(yaw),s=Math.sin(yaw),xx=c*x+s*z,zz=-s*x+c*z,cp=Math.cos(pitch),sp=Math.sin(pitch),yy=cp*y-sp*zz,depth=sp*y+cp*zz,p=5.9/(5.9-depth);return [w/2+xx*scale*p,h/2-yy*scale*p,depth,xx,yy]}
 const sheets=[["brasa-v6/foto-10.webp", "brasa-v6/foto-11.webp"], ["brasa-v6/foto-12.webp", "brasa-v6/foto-13.webp"], ["brasa-v6/foto-14.webp", "brasa-v6/foto-15.webp"], ["brasa-v6/foto-16.webp", "brasa-v6/foto-17.webp"], ["brasa-v6/foto-18.webp", "brasa-v6/foto-19.webp"], ["brasa-v6/foto-20.webp", "brasa-v6/foto-21.webp"], ["brasa-v6/foto-22.webp", "brasa-v6/foto-23.webp"], ["brasa-v6/foto-24.webp", "brasa-v6/foto-25.webp"], ["brasa-v6/foto-26.webp", "brasa-v6/foto-27.webp"], ["brasa-v6/foto-28.webp", "brasa-v6/foto-29.webp"], ["brasa-v6/foto-30.webp", "brasa-v6/foto-31.webp"], ["brasa-v6/foto-32.webp", "brasa-v6/foto-33.webp"], ["brasa-v6/foto-34.webp", "brasa-v6/foto-35.webp"], ["brasa-v6/foto-36.webp", "brasa-v6/foto-37.webp"], ["brasa-v6/foto-38.webp", "brasa-v6/foto-39.webp"], ["brasa-v6/foto-40.webp", "brasa-v6/foto-41.webp"], ["brasa-v6/foto-42.webp", "brasa-v6/foto-43.webp"], ["brasa-v6/foto-44.webp", "brasa-v6/foto-45.webp"], ["brasa-v6/foto-46.webp", "brasa-v6/foto-47.webp"], ["brasa-v6/foto-48.webp", "brasa-v6/foto-49.webp"], ["brasa-v6/foto-50.webp", "brasa-v6/foto-51.webp"], ["brasa-v6/foto-52.webp", "brasa-v6/foto-53.webp"], ["brasa-v6/foto-54.webp", "brasa-v6/foto-55.webp"], ["brasa-v6/foto-56.webp", "brasa-v6/foto-57.webp"], ["brasa-v6/foto-58.webp", "brasa-v6/foto-59.webp"], ["brasa-v6/foto-60.webp", "brasa-v6/foto-61.webp"], ["brasa-v6/foto-62.webp", "brasa-v6/foto-63.webp"], ["brasa-v6/foto-64.webp", "brasa-v6/foto-65.webp"], ["brasa-v6/foto-66.webp", "brasa-v6/foto-67.webp"], ["brasa-v6/foto-68.webp", "brasa-v6/foto-69.webp"], ["brasa-v6/foto-70.webp", "brasa-v6/foto-71.webp"], ["brasa-v6/foto-72.webp", "brasa-v6/foto-73.webp"]];
 const recipes3d={
@@ -91,7 +94,7 @@ function cameraMode(on){
  const layer=$('gpu');
  if(layer)layer.style.display=on?'block':'none';
  orbit.setAttribute('aria-pressed',String(on));
- orbit.textContent=on?'Usar 32 vistas':'Giro livre 3D';
+ orbit.textContent=on?'Desativar 3D':'Ativar 3D';
  hint.textContent=on?'ARRASTE EM QUALQUER DIREÇÃO':'← ARRASTE PARA GIRAR →';
  cv.style.touchAction=on?'none':'pan-y';
  pitch=.24;request();
@@ -197,7 +200,8 @@ $('far').onclick=()=>setZoom(zoom-.2);
 $('zoom-value').onclick=()=>setZoom(1);
 $('spin').onclick=()=>{auto=!auto;updateSpin();request()};
 function updateSpin(){
- $('spin').textContent=auto?'Pausar giro':'Girar sozinho';
+ $('spin').setAttribute('aria-pressed',String(auto));
+ $('spin').textContent=auto?'Parar giro':'Iniciar giro';
  document.querySelector('.exp-view').classList.toggle('still',!auto);
 }
 updateSpin();
@@ -210,18 +214,14 @@ ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-w/2,-h/2);
 const done=drawDuplo(w,h);ctx.restore();if(done)return;
 let polys=[];for(let f of mesh){let l=layers[f.idx],dy=l.y+(f.idx-(layers.length-1)/2)*.43*expl;let vs=f.v.map(v=>project(v,dy,scale,w,h));let a=vs[0],b=vs[1],c=vs[2];let cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(cross)<.002)continue;let u=[b[3]-a[3],b[4]-a[4],b[2]-a[2]],v=[c[3]-a[3],c[4]-a[4],c[2]-a[2]],nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],n=Math.hypot(nx,ny,nz)||1;let sign=nz<0?-1:1;let light=clamp(.77+sign*(-nx*.30+ny*.53+nz*.25)/n+f.grain,.38,1.38);let dim=selected>=0&&selected!==f.idx?.47:1;let color=f.c.map((v,i)=>Math.round(clamp(v*light*dim+(i===0?12:4),0,255)));polys.push({vs,z:vs.reduce((a,b)=>a+b[2],0)/vs.length,color:'rgb('+color.join(',')+')'})}polys.sort((a,b)=>a.z-b.z);for(let p of polys){ctx.beginPath();p.vs.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=p.color;ctx.strokeStyle=p.color;ctx.lineWidth=.65;ctx.fill();ctx.stroke()}}
 let dirty=true;function request(){dirty=true;if(!raf&&visible)raf=requestAnimationFrame(tick)}function tick(t){const oldAngle=angle(),oldExpl=expl,starting=!prev;raf=0;let elapsed=prev?t-prev:16;let dt=prev?Math.min(t-prev,40):16;prev=t;if(auto&&!drag)yaw+=dt*.00057;expl=reduce?target:expl+(target-expl)*(1-Math.exp(-Math.max(10,Math.min(160,elapsed))/90));if(Math.abs(target-expl)<.002)expl=target;if(dirty||starting||free&&auto||oldAngle!==angle()||oldExpl!==expl){draw();dirty=false}if(visible&&(auto||expl!==target||drag))raf=requestAnimationFrame(tick)}
-$('exp-select').innerHTML=Object.keys(recipes).map(k=>'<option value="'+k+'">'+products.find(p=>p.id===k).name+'</option>').join('');$('exp-select').onchange=e=>setup(e.target.value);$('exp-assembled').onclick=()=>setMode(0);$('exp-explode').onclick=()=>setMode(1);$('exp-reset').onclick=()=>{yaw=-.65;pitch=.29;auto=!reduce;setZoom(1);updateSpin();request()};$('exp-add').onclick=()=>{lab.close();addToCart(id)};
+$('exp-select').innerHTML=Object.keys(recipes).map(k=>'<option value="'+k+'">'+products.find(p=>p.id===k).name+'</option>').join('');$('exp-select').onchange=e=>{setup(e.target.value);setMode(0)};$('exp-explode').onclick=()=>setMode(target?0:1);$('exp-reset').onclick=()=>{yaw=-.65;pitch=.29;auto=false;setMode(0);setZoom(1);updateSpin();request()};$('exp-add').onclick=()=>{lab.close();addToCart(id)};
 cv.addEventListener('pointerdown',e=>{drag=true;auto=false;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId);request()});cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-lastX)*.012;pitch=clamp(pitch+(e.clientY-lastY)*.005,free?-1.42:.06,free?1.42:.70);lastX=e.clientX;lastY=e.clientY;request()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,()=>{drag=false;request()}));cv.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();auto=false;updateSpin();if(e.key==='ArrowLeft')yaw-=Math.PI/16;if(e.key==='ArrowRight')yaw+=Math.PI/16;if(e.key==='ArrowUp')pitch=clamp(pitch+.08,free?-1.42:.06,free?1.42:.70);if(e.key==='ArrowDown')pitch=clamp(pitch-.08,free?-1.42:.06,free?1.42:.70);request()}});
-for(const key of ["exp-assembled","exp-explode"]){
- const btn=$(key);
- btn.addEventListener("pointerup",e=>{if(e.pointerType==="touch")setMode(key==="exp-explode"?1:0)});
-}
 let tried=false;
 function start3D(){
  if(!tried){tried=true;if(!free&&!orbit.disabled)orbit.click()}
 }
 if(!('IntersectionObserver' in window)) start3D();
 if('ResizeObserver'in window)new ResizeObserver(request).observe(cv);if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;prev=0;if(visible){start3D();request()}},{rootMargin:'100px'}).observe(cv);return function(recipe){
- visible=true;start3D();setup(recipe);setMode(0);request();
+ visible=true;start3D();if(!free&&!orbit.disabled)orbit.click();setup(recipe);setMode(0);request();
 };
 }
