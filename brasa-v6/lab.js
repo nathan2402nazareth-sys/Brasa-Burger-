@@ -133,7 +133,7 @@ function buildGL(){
   mix(mix(hash(i+z),hash(i+x+z),a.x),mix(hash(i+y+z),hash(i+x+y+z),a.x),a.y),a.z);
  }
  void main(){
-  float grain=hash(floor(P*340.))-.5;
+  float grain=(hash(floor(P*340.))-.5)*.52;
   float t=noise(P*finish.x)-.5;
   float m=noise(P*39.)-.5;
   vec3 n=normalize(N+finish.y*vec3(t,m,grain)*.52);
@@ -141,10 +141,14 @@ function buildGL(){
   float spec=pow(max(0.,dot(n,normalize(L+vec3(0,0,1)))),31.);
   float rim=pow(1.-abs(n.z),3.)*max(0.,n.x+.6*n.y);
   vec3 base=seed>.5?vec3(1.,.85,.54):color*(1.+finish.y*(t+.65*m+.25*grain));
-  float contact=1.-.18*max(0.,-n.y);
+  float contact=1.-.22*max(0.,-n.y);
   base*=.88+.12*smoothstep(-.12,.04,P.z);
   vec3 light=base*(.54+.58*max(0.,dot(n,L))+.16*max(n.x,0.))*contact;
   light+=vec3(1.,.83,.59)*(spec*finish.z+.38*rim);
+  // Soft fill from the right and a wider highlight on smooth surfaces.
+  float gloss=pow(max(0.,dot(n,normalize(vec3(.58,.48,.75)))),12.);
+  light+=vec3(1.,.87,.68)*gloss*finish.z*.46;
+  light+=base*vec3(.09,.065,.05)*max(0.,-n.y);
   gl_FragColor=vec4(light*finish.w,1.);
  }`);
  gl.linkProgram(program);
@@ -163,9 +167,20 @@ function buildGL(){
  surface.setAttribute('aria-hidden','true');
  cv.after(surface);
  surface.addEventListener('webglcontextlost',()=>{surface.remove();paint=null;cameraMode(false)});
+ let budget=540,lastFrame=0,samples=0,total=0;
  return (w,h)=>{
   const moving=auto||drag||expl!==target;
-  const ratio=moving?Math.min(1,340/Math.max(w,h)):cv.width/w;
+  const now=performance.now();
+  if(auto&&!drag&&!document.hidden&&lastFrame&&now-lastFrame<300){
+   total+=now-lastFrame;
+   if(++samples===20){
+    if(total>850)budget=Math.max(320,budget-100);
+    else if(total<420)budget=Math.min(820,budget+70);
+    samples=total=0;
+   }
+  }
+  lastFrame=auto&&!drag?now:0;
+  const ratio=moving?Math.min(cv.width/w,budget/Math.max(w,h)):cv.width/w;
   const W=Math.round(w*ratio),H=Math.round(h*ratio);
   if(surface.width!==W||surface.height!==H){surface.width=W;surface.height=H}
   gl.viewport(0,0,surface.width,surface.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -213,7 +228,7 @@ if(free&&paint){paint(w,h);return}
 ctx.save();ctx.translate(w/2,h/2);ctx.scale(zoom,zoom);ctx.translate(-w/2,-h/2);
 const done=drawDuplo(w,h);ctx.restore();if(done)return;
 let polys=[];for(let f of mesh){let l=layers[f.idx],dy=l.y+(f.idx-(layers.length-1)/2)*.43*expl;let vs=f.v.map(v=>project(v,dy,scale,w,h));let a=vs[0],b=vs[1],c=vs[2];let cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);if(Math.abs(cross)<.002)continue;let u=[b[3]-a[3],b[4]-a[4],b[2]-a[2]],v=[c[3]-a[3],c[4]-a[4],c[2]-a[2]],nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],n=Math.hypot(nx,ny,nz)||1;let sign=nz<0?-1:1;let light=clamp(.77+sign*(-nx*.30+ny*.53+nz*.25)/n+f.grain,.38,1.38);let dim=selected>=0&&selected!==f.idx?.47:1;let color=f.c.map((v,i)=>Math.round(clamp(v*light*dim+(i===0?12:4),0,255)));polys.push({vs,z:vs.reduce((a,b)=>a+b[2],0)/vs.length,color:'rgb('+color.join(',')+')'})}polys.sort((a,b)=>a.z-b.z);for(let p of polys){ctx.beginPath();p.vs.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1]));ctx.closePath();ctx.fillStyle=p.color;ctx.strokeStyle=p.color;ctx.lineWidth=.65;ctx.fill();ctx.stroke()}}
-let dirty=true;function request(){dirty=true;if(!raf&&visible)raf=requestAnimationFrame(tick)}function tick(t){const oldAngle=angle(),oldExpl=expl,starting=!prev;raf=0;let elapsed=prev?t-prev:16;let dt=prev?Math.min(t-prev,40):16;prev=t;if(auto&&!drag)yaw+=dt*.00057;expl=reduce?target:expl+(target-expl)*(1-Math.exp(-Math.max(10,Math.min(160,elapsed))/90));if(Math.abs(target-expl)<.002)expl=target;if(dirty||starting||free&&auto||oldAngle!==angle()||oldExpl!==expl){draw();dirty=false}if(visible&&(auto||expl!==target||drag))raf=requestAnimationFrame(tick)}
+let dirty=true;function request(){dirty=true;if(!raf&&visible)raf=requestAnimationFrame(tick)}function tick(t){const oldAngle=angle(),oldExpl=expl,starting=!prev;raf=0;let elapsed=prev?t-prev:16;let dt=prev?Math.min(t-prev,40):16;prev=t;if(auto&&!drag)yaw+=dt*.00057;expl=reduce?target:expl+(target-expl)*(1-Math.exp(-Math.max(10,Math.min(160,elapsed))/90));if(Math.abs(target-expl)<.002)expl=target;if(dirty||starting||free&&auto||oldAngle!==angle()||oldExpl!==expl){draw();dirty=false}if(visible&&(auto||expl!==target))raf=requestAnimationFrame(tick)}
 $('exp-select').innerHTML=Object.keys(recipes).map(k=>'<option value="'+k+'">'+products.find(p=>p.id===k).name+'</option>').join('');$('exp-select').onchange=e=>{setup(e.target.value);setMode(0)};$('exp-explode').onclick=()=>setMode(target?0:1);$('exp-reset').onclick=()=>{yaw=-.65;pitch=.29;auto=false;setMode(0);setZoom(1);updateSpin();request()};$('exp-add').onclick=()=>{lab.close();addToCart(id)};
 cv.addEventListener('pointerdown',e=>{drag=true;auto=false;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId);request()});cv.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-lastX)*.012;pitch=clamp(pitch+(e.clientY-lastY)*.005,free?-1.42:.06,free?1.42:.70);lastX=e.clientX;lastY=e.clientY;request()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>cv.addEventListener(n,()=>{drag=false;request()}));cv.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();auto=false;updateSpin();if(e.key==='ArrowLeft')yaw-=Math.PI/16;if(e.key==='ArrowRight')yaw+=Math.PI/16;if(e.key==='ArrowUp')pitch=clamp(pitch+.08,free?-1.42:.06,free?1.42:.70);if(e.key==='ArrowDown')pitch=clamp(pitch-.08,free?-1.42:.06,free?1.42:.70);request()}});
 let tried=false;
