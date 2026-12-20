@@ -72,6 +72,7 @@ html:has(#viewer.full){overflow:hidden}
  #modal .modal-nav button{padding:6px;font-size:13px}
  #modal :focus-visible{outline:2px solid #fff;outline-offset:-3px}
 }
+#acomodacoes h2:focus-visible,#reserva h2:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 </style></head><body>
 <header class="hero" id="inicio">
 <div id="view" class="hero-art" aria-hidden="true"></div>
@@ -112,6 +113,13 @@ function stayDates(){
  return {n,error:arrivalError||departureError,valid:!arrivalError&&!departureError};
 }
 function sync(source){const top=source==='top';for(const [base,upper] of [['inDate','inTop'],['outDate','outTop'],['guests','guestsTop']]){if(top)$(base).value=$(upper).value;else $(upper).value=$(base).value}if(selected&&rooms.find(r=>r.id===selected).capacity<+$('guests').value)selected='';renderRooms();renderOptions();update()}
+function moveToSection(id,target){
+ const section=$(id);
+ const destination=target||section.querySelector('h2');
+ if(!target)destination.tabIndex=-1;
+ destination.focus({preventScroll:true});
+ section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
 function renderRooms(){const guests=+$('guests').value;if(guests>2&&filter==='2')filter='all';
 for(const chip of $('filters').children){
  const active=chip.dataset.filter===filter;
@@ -121,9 +129,9 @@ for(const chip of $('filters').children){
 }
 const list=rooms.filter(r=>(filter==='all'||filter==='premium'&&r.tag!=='Essencial'||filter==='2'&&r.capacity===2||filter==='4'&&r.capacity===4)&&r.capacity>=guests);
 $('roomCount').textContent=list.length+(list.length===1?' acomodação':' acomodações')+' para '+guests+(guests===1?' hóspede':' hóspedes');
-$('rooms').innerHTML=list.length?list.map(r=>`<article class="room"><div class="imgwrap">${imageMarkup(r.image,`Ilustração de ${r.name}`,900)}<span class="tag">${r.tag.toUpperCase()}</span></div><div class="room-content"><div class="ey">${r.size} · ATÉ ${r.capacity} HÓSPEDES</div><h3>${r.name}</h3><p>${r.desc}</p><button class="visit" data-visit="${r.id}">Ver em 3D ↗</button><div class="room-foot"><span class="price">${money(r.price)}<small>POR NOITE</small></span><button class="btn ${selected===r.id?'outline':''}" data-room="${r.id}">${selected===r.id?'Selecionada ✓':'Selecionar ↗'}</button></div></div></article>`).join(''):'<p>Nenhuma categoria corresponde aos filtros. Experimente selecionar todas.</p>';}
+$('rooms').innerHTML=list.length?list.map(r=>`<article class="room"><div class="imgwrap">${imageMarkup(r.image,`Ilustração de ${r.name}`,900)}<span class="tag">${r.tag.toUpperCase()}</span></div><div class="room-content"><div class="ey">${r.size} · ATÉ ${r.capacity} HÓSPEDES</div><h3>${r.name}</h3><p>${r.desc}</p><button class="visit" aria-label="Ver em 3D · ${r.name}" data-visit="${r.id}">Ver em 3D ↗</button><div class="room-foot"><span class="price">${money(r.price)}<small>POR NOITE</small></span><button class="btn ${selected===r.id?'outline':''}" aria-label="${selected===r.id?'Selecionada':'Selecionar'} · ${r.name}" data-room="${r.id}">${selected===r.id?'Selecionada ✓':'Selecionar ↗'}</button></div></div></article>`).join(''):'<p>Nenhuma categoria corresponde aos filtros. Experimente selecionar todas.</p>';}
 function renderOptions(){$('roomSelect').innerHTML='<option value="">Selecione uma categoria</option>'+rooms.filter(r=>r.capacity>=+$('guests').value).map(r=>`<option value="${r.id}">${r.name}</option>`).join('');$('roomSelect').value=selected}
-$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;renderRooms()};$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const r=rooms.find(x=>x.id===b.dataset.room);if(r.capacity<+$('guests').value){$('validation').textContent='Esta acomodação não comporta o número de hóspedes. Escolha outra categoria.';$('reserva').scrollIntoView({behavior:'smooth'});return}selected=r.id;renderRooms();renderOptions();update();$('reserva').scrollIntoView({behavior:'smooth'})};$('roomSelect').onchange=()=>{selected=$('roomSelect').value;renderRooms();update()};$('search').onclick=()=>{sync('top');if(!$('inTop').reportValidity()||!$('outTop').reportValidity())return;filter='all';renderRooms();$('acomodacoes').scrollIntoView({behavior:'smooth'})};for(const k of ['inTop','outTop','guestsTop'])$(k).onchange=()=>sync('top');for(const k of ['inDate','outDate','guests'])$(k).onchange=()=>sync('main');
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;renderRooms()};$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const r=rooms.find(x=>x.id===b.dataset.room);if(r.capacity<+$('guests').value){$('validation').textContent='Esta acomodação não comporta o número de hóspedes. Escolha outra categoria.';moveToSection('reserva');return}selected=r.id;renderRooms();renderOptions();update();moveToSection('reserva')};$('roomSelect').onchange=()=>{selected=$('roomSelect').value;renderRooms();update()};$('search').onclick=()=>{sync('top');if(!$('inTop').reportValidity()||!$('outTop').reportValidity())return;filter='all';renderRooms();moveToSection('acomodacoes')};for(const k of ['inTop','outTop','guestsTop'])$(k).onchange=()=>sync('top');for(const k of ['inDate','outDate','guests'])$(k).onchange=()=>sync('main');
 function renderExtras(){$('extras').innerHTML=extras.map((e,i)=>`<div class="extra"><div><b>${e.name}</b><small>${e.desc} · ${money(e.price)}</small></div><button class="${added.has(i)?'active':''}" aria-label="${added.has(i)?'Remover':'Adicionar'} ${e.name}" aria-pressed="${added.has(i)}" data-extra="${i}">${added.has(i)?'✓':'+'}</button></div>`).join('')};$('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.extra;added.has(i)?added.delete(i):added.add(i);renderExtras();update();$('extras').querySelector('[data-extra="'+i+'"]').focus({preventScroll:true})};
 let lastTotal=0;function update(){const {n,valid,error}=stayDates(),r=rooms.find(x=>x.id===selected),guest=+$('guests').value,base=r&&valid?r.price*n:0,extra=[...added].reduce((s,i)=>s+extras[i].price,0);const ready=valid&&r&&r.capacity>=guest;lastTotal=ready?base+extra:0;$('validation').textContent=valid?'Datas válidas · '+n+' '+(n===1?'noite':'noites'):error;$('summary').innerHTML=`<div class="summary-row"><span>${valid?n+' '+(n===1?'noite':'noites'):'Datas a definir'}</span><span>${guest} ${guest===1?'hóspede':'hóspedes'}</span></div><div class="summary-row"><span>${r?r.name:'Acomodação a definir'}</span><b>${ready?money(base):"—"}</b></div>`+[...added].map(i=>`<div class="summary-row"><span>${extras[i].name}</span><b>${money(extras[i].price)}</b></div>`).join('');$('total').textContent=ready?money(lastTotal):'—';$('totalHelp').hidden=!!ready;$('confirm').disabled=!ready;$('success').classList.remove('on')};// Na versão do cliente, inserir aqui o WhatsApp comercial com DDI e DDD, apenas números.
 const WHATSAPP_POUSADA = '';
@@ -211,11 +219,11 @@ function choose(i){
  $('nightprice').innerHTML=money(r.price)+' <small>/ noite</small>';photo($('look'),cur+1);paint()
 }
 $('choices').onclick=e=>{if(e.target.hasAttribute('data-choice'))choose(+e.target.dataset.choice)};
-$('rooms').addEventListener('click',e=>{let id=e.target.dataset.visit;if(id){mode=1;choose(rooms.findIndex(r=>r.id===id));$('choices').scrollIntoView({block:'start'})}});
+$('rooms').addEventListener('click',e=>{let id=e.target.dataset.visit;if(id){mode=1;choose(rooms.findIndex(r=>r.id===id));moveToSection('choices',$('choices').querySelector('[aria-pressed="true"]'))}});
 $('pick').onclick=()=>{
  const r=rooms[cur];if(+$('guests').value>r.capacity){$('validation').textContent='Esta acomodação recebe até '+r.capacity+' hóspedes. Ajuste o número de pessoas ou escolha a Villa Oceano.'}
  else{selected=r.id;renderRooms();renderOptions();update()}
- $('reserva').scrollIntoView()
+ moveToSection('reserva')
 };
 $('walk').ontoggle=()=>{if($('walk').open)$('walkframe').srcdoc=new TextDecoder().decode(Uint8Array.from(atob(TOUR),c=>c.charCodeAt(0)));else $('walkframe').removeAttribute('srcdoc')};
 const stations=[
