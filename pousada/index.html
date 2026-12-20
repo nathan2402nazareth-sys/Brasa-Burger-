@@ -59,6 +59,9 @@ html:has(#viewer.full){overflow:hidden}
 #modal{max-height:94dvh;overflow:auto}
 #acomodacoes #roomCount{color:inherit;margin:0 0 18px;line-height:1.5}
 #filters button:disabled{opacity:.6;cursor:not-allowed;text-decoration:line-through}
+#retryView{position:absolute;z-index:4;top:52%;left:50%;transform:translateX(-50%);background:#173732;color:white;border:1px solid white;border-radius:32px;padding:12px 18px;min-height:44px;white-space:nowrap;cursor:pointer}
+#retryView:focus-visible{outline:3px solid #d59844;outline-offset:2px}
+#viewer #loadStatus{max-width:94%;width:max-content;white-space:normal;text-align:center}
 </style></head><body>
 <header class="hero" id="inicio">
 <div id="view" class="hero-art" aria-hidden="true"></div>
@@ -71,7 +74,7 @@ html:has(#viewer.full){overflow:hidden}
 <div class="viewer" id="viewer">
 <div class="views" aria-label="Perspectiva da acomodação"><button data-v="0" aria-label="1 Exterior">1 · Exterior</button><button data-v="1" aria-label="2 Teto aberto">2 · Teto aberto</button><button data-v="2" aria-label="3 Primeira pessoa">3 · 1ª pessoa</button></div>
 <div class="world" id="world" hidden><canvas id="pano" tabindex="0" aria-label="Panorama em primeira pessoa. Esquerda e direita giram a vista. Cima e baixo mudam de ambiente."></canvas><div id="hotspots"></div><div class="jump"><button id="before" aria-label="Ponto anterior">‹</button><select id="place" aria-label="Ambiente do passeio"></select><button id="after" aria-label="Próximo ponto">›</button></div><div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button></div></div>
-<div id="loadStatus" role="status" hidden></div><div class="toolrow"><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><button class="circle" id="expand" aria-label="Ampliar visualização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+<button type="button" id="retryView" hidden>Tentar novamente</button><div id="loadStatus" role="status" hidden></div><div class="toolrow"><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><button class="circle" id="expand" aria-label="Ampliar visualização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
 <div id="turn" tabindex="0" role="group" aria-label="Maquete da acomodação. Use as setas para girar."><div id="object"></div></div>
 <div class="dock"><button aria-label="Girar para a esquerda" id="left">↶</button><button id="topView">Vista superior</button><button id="autoTurn" aria-pressed="false" hidden>Giro 360°</button><button id="front">Frente</button><button id="right" aria-label="Girar para a direita">↷</button></div></div>
 <div class="details"><div class="ey" id="size"></div><h3 id="roomTitle"></h3><p id="description"></p><button id="look" aria-label="Ampliar o ambiente"></button><div id="nightprice"></div><button id="pick" class="btn">Escolher acomodação ↗</button></div></div>
@@ -154,13 +157,13 @@ function openModel(anim=true){
  const key=++serial,spinning=viewMode===0&&(rot!==0||spinningActive),file=spinning?spinFile():'maquete'+cur+'.webp';
  const x=spinning?rot%6:time,y=spinning?Math.floor(rot/6):viewMode;
  $('topView').setAttribute('aria-pressed',viewMode===2);$('front').setAttribute('aria-pressed',viewMode===3);
- if(!loaded.has(file))loading('Preparando a maquete…');
+ if(!model.style.backgroundImage.includes(file)){model.style.backgroundImage='none';loading('Preparando a maquete…')}
  preload(file).then(()=>{
  if(key!==serial)return;loading();
  model.style.backgroundImage='url('+file+')';model.style.backgroundSize=spinning?'600% 400%':'200% 400%';model.style.backgroundPosition=(x*(spinning?20:100))+'% '+(y*100/3)+'%';
  if(anim&&!matchMedia('(prefers-reduced-motion: reduce)').matches)model.animate([{opacity:.35},{opacity:1}],{duration:500});
  $('hint').textContent='Arraste a maquete para girar em 360°. Toque na foto para ampliar.';
- }).catch(()=>{if(key===serial){stopSpin();loading('Selecione outra vista para tentar de novo.')}if(key===serial)$('hint').textContent='Não foi possível carregar este ângulo. Toque em Frente para tentar outra vista.'})
+ }).catch(()=>{if(key===serial)viewFailure()})
 }
 function turnBy(n){if(mode===0){roofAngle=roofAngle===1?0:1;paint();return}spinningActive=true;rot=(rot+n+24)%24;viewMode=0;paint(false)}
 turn.onpointerdown=e=>{turn.setPointerCapture(e.pointerId);start=[e.clientX,rot];if(mode===0)return;preload(spinFile()).catch(()=>{})};
@@ -217,7 +220,19 @@ function resetView(i=cur){
  $('place').innerHTML=stations[i].map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
  $('place').value=point
 }
-function loading(msg=''){loadStatus.hidden=!msg;loadStatus.textContent=msg}
+const retryView=$('retryView');
+retryView.onclick=()=>{turn.focus({preventScroll:true});paint()};
+function loading(msg=''){
+ retryView.hidden=true;
+ loadStatus.hidden=!msg;
+ loadStatus.textContent=msg
+}
+function viewFailure(){
+ stopSpin();
+ model.style.backgroundImage='none';
+ loading('Não foi possível carregar esta vista.');
+ retryView.hidden=false;
+}
 let spinTimer=0;
 function stopSpin(){
  clearInterval(spinTimer);spinTimer=0;
@@ -255,11 +270,13 @@ function paint(anim=true){
  }
  $('topView').setAttribute('aria-pressed',roofAngle===2);
  $('hint').textContent='Deslize para trocar de lado. Selecione Teto aberto para ver os cômodos.';
- const url='casa'+cur+'.webp';loading('Preparando o exterior…');
+ const url='casa'+cur+'.webp';
+ if(!model.style.backgroundImage.includes(url))model.style.backgroundImage='none';
+ loading('Preparando o exterior…');
  preload(url).then(()=>{
  if(n!==serial)return;loading();model.style.backgroundImage='url('+url+')';model.style.backgroundSize='200% 300%';model.style.backgroundPosition=time*100+'% '+roofAngle*50+'%';
  reveal(model)
- }).catch(()=>{if(n===serial)loading('Toque em Exterior para tentar de novo.')})
+ }).catch(()=>{if(n===serial)viewFailure()})
 }
 function reveal(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.15},{opacity:1}],{duration:430})}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
