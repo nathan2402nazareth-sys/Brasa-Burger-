@@ -202,7 +202,9 @@ function expand(){
  }
  $('expand').setAttribute('aria-label',full?'Fechar ampliação':'Ampliar visualização');
  $('expand').innerHTML=full?'✕':expandIcon;
- (full?(mode===2?canvas:turn):$('expand')).focus({preventScroll:true})
+ const target=!full?$('expand'):!retryView.hidden?retryView:mode!==2?turn:
+  canvas.style.visibility==='hidden'?viewer.querySelector('[data-v="2"]'):canvas;
+ target.focus({preventScroll:true})
 }
 const expandIcon=$('expand').innerHTML;$('expand').onclick=expand;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('full'))expand()});
@@ -254,7 +256,11 @@ function resetView(i=cur){
  $('place').value=point
 }
 const retryView=$('retryView');
-retryView.onclick=()=>{turn.focus({preventScroll:true});paint()};
+retryView.onclick=()=>{
+ const target=mode===2?viewer.querySelector('[data-v="2"]'):turn;
+ target.focus({preventScroll:true});
+ paint();
+};
 function loading(msg=''){
  retryView.hidden=true;
  loadStatus.hidden=!msg;
@@ -352,8 +358,9 @@ async function showPano(n){
  }
  loading();finishView();reveal(canvas)
  }catch(err){if(n===serial){
-  loading('Selecione 1ª pessoa para recarregar.');
-  if(followView&&(document.activeElement===document.body||document.activeElement===canvas))viewer.querySelector('[data-v="2"]').focus({preventScroll:true});
+  loading('Não foi possível carregar o panorama.');
+  retryView.hidden=false;
+  if(followView&&(document.activeElement===document.body||document.activeElement===canvas))retryView.focus({preventScroll:true});
  }}
 }
 function render(moving=false){
