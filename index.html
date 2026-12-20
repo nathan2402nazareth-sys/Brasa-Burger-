@@ -550,7 +550,7 @@ let carregar;
 function baixarLab(){
  if(!carregar)carregar=new Promise((resolve,reject)=>{
   const js=document.createElement('script');
-  js.src='brasa-v6/lab.js?v=realism-1';js.onload=()=>{import('./brasa-v6/realism.js?v=1').then(m=>{window.BrasaRealism=m},e=>console.warn('PBR fallback',e)).finally(resolve)};js.onerror=reject;
+  js.src='brasa-v6/lab.js?v=photo-hd-2';js.onload=()=>{import('./brasa-v6/photo-layers.js?v=2').then(m=>{window.BrasaPhoto=m},e=>console.warn('Foto HD indisponível',e)).finally(resolve)};js.onerror=reject;
   document.head.append(js);
  });
  return carregar;
