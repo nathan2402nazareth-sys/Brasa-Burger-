@@ -68,7 +68,7 @@ html:has(#viewer.full){overflow:hidden}
 <div id="choices" class="choices"></div><div class="explore">
 <div class="viewer" id="viewer">
 <div class="views" aria-label="Perspectiva da acomodação"><button data-v="0" aria-label="1 Exterior">1 · Exterior</button><button data-v="1" aria-label="2 Teto aberto">2 · Teto aberto</button><button data-v="2" aria-label="3 Primeira pessoa">3 · 1ª pessoa</button></div>
-<div class="world" id="world" hidden><canvas id="pano" tabindex="0" aria-label="Panorama em primeira pessoa. Arraste ou use as setas para olhar ao redor."></canvas><div id="hotspots"></div><div class="jump"><button id="before" aria-label="Ponto anterior">‹</button><select id="place" aria-label="Ambiente do passeio"></select><button id="after" aria-label="Próximo ponto">›</button></div><div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button></div></div>
+<div class="world" id="world" hidden><canvas id="pano" tabindex="0" aria-label="Panorama em primeira pessoa. Esquerda e direita giram a vista. Cima e baixo mudam de ambiente."></canvas><div id="hotspots"></div><div class="jump"><button id="before" aria-label="Ponto anterior">‹</button><select id="place" aria-label="Ambiente do passeio"></select><button id="after" aria-label="Próximo ponto">›</button></div><div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button></div></div>
 <div id="loadStatus" role="status" hidden></div><div class="toolrow"><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><button class="circle" id="expand" aria-label="Ampliar visualização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
 <div id="turn" tabindex="0" role="group" aria-label="Maquete da acomodação. Use as setas para girar."><div id="object"></div></div>
 <div class="dock"><button aria-label="Girar para a esquerda" id="left">↶</button><button id="topView">Vista superior</button><button id="autoTurn" aria-pressed="false" hidden>Giro 360°</button><button id="front">Frente</button><button id="right" aria-label="Girar para a direita">↷</button></div></div>
@@ -267,8 +267,15 @@ function changeZoom(d){zoom=Math.min(2.2,Math.max(.8,zoom+d));redraw()}
 $('plus').onclick=()=>changeZoom(.2);$('minus').onclick=()=>changeZoom(-.2);
 async function showPano(n){
  const url='v'+cur+point+time+'.webp';
+ const followView=canvas===document.activeElement||$('hotspots').contains(document.activeElement);
+ function finishView(){
+  canvas.style.visibility='visible';
+  canvas.setAttribute('aria-label',stations[cur][point][0]+' · '+rooms[cur].name+'. Esquerda e direita giram a vista. Cima e baixo mudam de ambiente.');
+  render(false);
+  if(followView&&document.activeElement===document.body)canvas.focus({preventScroll:true});
+ }
  canvas.style.visibility='hidden';
- if(visibleURL===url&&source&&$('hotspots').children.length){canvas.style.visibility='visible';render(false);return}
+ if(visibleURL===url&&source&&$('hotspots').children.length){finishView();return}
  loading('Entrando em '+stations[cur][point][0]+'…');
  $('hotspots').replaceChildren();
  try{
@@ -282,8 +289,11 @@ async function showPano(n){
  const marker=document.createElement('button');marker.textContent='↑ '+label;marker.className='hotspot';marker.dataset.angle=Math.atan2(a-x,b-y);marker.onclick=()=>jump(i);
  $('hotspots').append(marker)
  }
- loading();canvas.style.visibility='visible';render(false);reveal(canvas)
- }catch(err){if(n===serial)loading('Toque em 1ª pessoa para recarregar.')}
+ loading();finishView();reveal(canvas)
+ }catch(err){if(n===serial){
+  loading('Selecione 1ª pessoa para recarregar.');
+  if(followView&&(document.activeElement===document.body||document.activeElement===canvas))viewer.querySelector('[data-v="2"]').focus({preventScroll:true});
+ }}
 }
 function render(moving=false){
  if(canvas.style.visibility==='hidden'||!source||mode!==2||!canvas.clientWidth)return;
