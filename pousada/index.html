@@ -73,14 +73,142 @@ html:has(#viewer.full){overflow:hidden}
  #modal :focus-visible{outline:2px solid #fff;outline-offset:-3px}
 }
 #acomodacoes h2:focus-visible,#reserva h2:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+:root{--cream:#faf7ef;--ink:#103734;--muted:#485f5d;--accent:#885d32;--line:#d9cdb7}
+body{font-family:"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3,.brand,#count,.choices button{font-family:"Baskerville","Iowan Old Style","Times New Roman",serif}
+.hero:after{background:linear-gradient(90deg,#001f25a6,transparent 74%),linear-gradient(180deg,#031c28a1,transparent 27%,transparent 58%,#03252a99)}
+.hero .nav{margin:0 5.5%;padding:23px 0;border-bottom:1px solid #fff5}
+.brand{letter-spacing:.24em;font-size:26px}
+.brand svg:not(.wa-icon){stroke:#f2d7a0;stroke-width:1.25}
+.navlinks a{font-size:13px;letter-spacing:.03em;text-shadow:0 1px 5px #001b20}
+.navlinks a:hover,.suiteLink:hover{color:#ffe1a6}
+.hero-body .ey{color:#ffe7b8;font-size:10px;letter-spacing:.26em}
+.hero h1{letter-spacing:-.045em;line-height:.94;font-weight:400}
+.hero h1 i{color:#fae7c2}
+.hero-actions .btn,.bookingbar .btn,.nav .btn,.room .btn,.details .btn{border-radius:3px;font-weight:500}
+.hero .nav .btn{background:#0926293b;border:1px solid #f9eccda1;color:#fff9e8;padding-inline:23px}
+.hero .nav .btn:hover{background:#fff5df;color:var(--ink)}
+.hero-actions .btn{background:#f6e7c9}
+.hero-bottom .carousel i{background:linear-gradient(to right,#fce2ad var(--progress,25%),#fff5 0);width:92px;height:2px}
+.bookingbar{background:#fffdf7;box-shadow:0 12px 36px #34200309}
+.bookingbar label{letter-spacing:.16em;color:#77532c}
+.bookingbar input,.bookingbar select{font:20px Georgia,serif}
+.section .ey,#islands .ey{font-weight:500;letter-spacing:.2em}
+.section-head h2,.expgrid h2,.reservegrid h2{line-height:1.02;letter-spacing:-.04em}
+#tour .section-head i,#acomodacoes .section-head i{color:#906738}
+#acomodacoes{background:#f0eadf}
+.room,.gallery button,.viewer,.details #look{border-radius:4px}
+.room{background:#fffcf6;box-shadow:0 8px 28px #3a301008}
+.room .tag{border-radius:2px;background:#123834e8;color:#f5dfb8;font-weight:400;letter-spacing:.14em}
+.room .visit{color:#795328}
+.room-content{padding:clamp(17px,1.6vw,28px)}
+#islands{background:#102f2e;color:#fcf3df;padding:clamp(46px,6vw,94px) 0}
+#islands .ey,#isleNo{color:#e3c38f}
+.isleHeading{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:32px}
+#islands h2{margin:12px 0 0;font-size:clamp(44px,5vw,75px);line-height:1.03;font-weight:400}
+#islands h2 i{color:#e5c692}
+#islands p{color:#d9e1d9;max-width:355px;line-height:1.7;margin:0}
+.isleLayout{display:grid;grid-template-columns:32% 68%;border:1px solid #e2ca973d}
+.islePanel{padding:clamp(18px,2.3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:27px}
+.isleTabs,.isleViews,.isleTools{display:flex}
+#islands button{cursor:pointer}
+#islands button:focus-visible,#isle:focus-visible{outline:3px solid #e7bb73;outline-offset:-3px}
+.isleTabs{border-bottom:1px solid #fff3;gap:4px}
+.isleTabs button,.isleViews button{background:none;color:#e4e3d6;border:none;flex:1;padding:0;min-height:46px}
+.isleTabs button{font:22px Georgia,serif;border-bottom:2px solid transparent}
+.isleTabs button[aria-pressed=true]{color:#f5dba6;border-color:currentColor}
+#isleNo{letter-spacing:.16em;font-size:11px}
+#islands h3{font:400 clamp(32px,3vw,46px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:13px 0 18px}
+.isleViews{border:1px solid #fff4;border-radius:3px}
+.isleViews button{font-size:13px}
+.isleViews button[aria-pressed=true]{background:#f4e3c3;color:#153331}
+.isleFrame{position:relative;min-height:clamp(435px,39vw,610px);background:linear-gradient(#77b8d2,#f8edd1 58%,#64adb0)}
+.night .isleFrame{background:linear-gradient(#091a30,#485568 58%,#214955)}
+#isle{width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}
+#isle:active{cursor:grabbing}
+.isleFrame .clock,.isleTools,.isleTip{position:absolute;background:#102e2cd9;border:1px solid #fff5;border-radius:40px;color:white}
+.isleFrame .clock{top:16px;left:16px;padding:3px;gap:0}
+.isleFrame .clock button{padding:0 14px;height:40px}
+.isleTools{top:16px;right:16px}
+.isleTools button{background:none;border:none;color:inherit;display:grid;place-items:center;font-size:20px;height:46px;width:42px}
+.isleTip{bottom:16px;left:50%;transform:translateX(-50%);padding:6px 16px;white-space:nowrap;pointer-events:none;font-size:12px}
+.isleFoot{margin-top:17px;font-size:13px;color:#c7d1ca}
+.isleFoot a,#isleFallback a{color:#f2d6a3;text-decoration:underline;text-underline-offset:4px}
+#isleFallback{padding:90px 28px;color:#fff;background:#173532;position:absolute;inset:0}
+#isleFallback a{display:block}
+#menuToggle{display:none}
+@media(min-width:951px){
+ .hero{min-height:clamp(650px,92svh,1050px)}
+ .hero-bottom{padding-bottom:65px}
+ .bookingbar{width:89%;max-width:1300px;margin:-38px auto 0;gap:26px;padding:22px 3%;align-items:center}
+ .bookingbar label{border-right:1px solid #cfc5ae;padding-right:25px}
+ .section{padding:clamp(80px,7vw,120px) 0}
+}
+@media(max-width:1050px){
+ .navlinks{display:none}
+ #menuToggle{display:grid;place-content:center;gap:6px;width:44px;height:44px;background:none;border:0;color:white}
+ #menuToggle:before,#menuToggle:after{content:'';width:24px;height:1px;background:currentColor}
+ .hero .nav{position:relative;z-index:5;gap:6px;padding:14px 0}
+ .hero .nav .btn{margin-left:auto;padding:8px 12px;font-size:13px}
+ .hero .navlinks.open{position:absolute;display:grid;gap:0;top:100%;left:0;right:0;padding:12px 24px;background:#103734;box-shadow:0 18px 28px #021c2144}
+ .navlinks.open a{border-bottom:1px solid #fff3;min-height:50px;font:21px Georgia}
+ .navlinks.open a:last-child{border:0}
+ .isleLayout{grid-template-columns:36% 64%}
+}
+@media(max-width:800px){
+ .hero .brand{font-size:19px;letter-spacing:.14em;gap:8px}
+ .hero .brand svg:not(.wa-icon){width:30px}
+ .hero h1{font-size:clamp(50px,14.5vw,90px);margin:20px 0 30px}
+ .hero-body .ey{font-size:9px;letter-spacing:.15em}
+ .hero:after{background:linear-gradient(180deg,#071e2bbe,transparent 29%,#061e2380 46%,#041d2480 72%,#041e28ad)}
+ .hero-bottom .carousel i{width:36px}
+ .bookingbar input,.bookingbar select{font-size:16px}
+ .isleHeading,.isleLayout{display:block}
+ #islands h2{margin-bottom:18px}
+ .isleHeading{margin-bottom:22px}
+ .islePanel{gap:14px}
+ #islands h3{margin:5px 0 10px}
+ #islands p{max-width:none;font-size:14px}
+ .isleFrame{min-height:clamp(330px,100vw,475px)}
+ .isleFrame .clock{top:9px;left:7px}
+ .isleTools{right:7px;top:9px}
+ .isleTools button{width:38px}
+ .isleFrame .clock button{padding:0 8px;font-size:12px}
+ .isleTip{bottom:8px}
+}
+@media(max-width:370px){.hero .brand{font-size:16px;gap:5px}.hero .nav .btn{padding:6px 10px}.hero .nav .btn span{display:none}.hero .nav{margin:0 4%}}
+.isleTip{display:flex;align-items:center;gap:12px;padding:3px 14px 3px 3px}
+#isleSpin{background:#fbf3e4;color:#153532;border:0;pointer-events:auto;min-height:40px;padding:0 14px;font-size:13px;border-radius:22px}
+#isleSpin[aria-pressed=true]{background:#e7c38e}
+#search:after,#pick:after,.room .visit:after,.room-foot button:not(.outline):after{content:'';display:inline-block;width:12px;height:12px;margin-left:6px;background:linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%),linear-gradient(currentColor,currentColor) top right/90% 1px no-repeat,linear-gradient(currentColor,currentColor) top right/1px 90% no-repeat}
+@media(max-width:950px){.room-foot button:not(.outline):after{display:none}}
+#islands.static .isleFrame :is(.isleTools,.clock,.isleTip),#islands.static .isleViews{display:none}
+#isleFallback{padding:0;background:#0b2526;display:grid;align-content:center}
+#isleFallback[hidden]{display:none}
+#isleFallback img{display:block;width:100%;max-height:100%;object-fit:contain}
+#isleFallback p{max-width:none;text-align:center;padding:10px;font-size:13px}
+#isleFallback a{display:inline}
+.collectionLink{display:inline-block;padding:9px 0 4px;color:#744c29;border-bottom:1px solid #be996c;font-weight:500}
+.room{display:flex;flex-direction:column}
+.room-content{flex:1;display:flex;flex-direction:column;align-items:start}
+.room-content p{margin:0 0 12px}
+.room-content .visit{margin-top:auto;min-height:44px}
+.room-foot{width:100%}
+#reserva .summary{border-top:2px solid #b48b52;background:#fffdf8;box-shadow:0 14px 35px #5239160b}
+#reserva .summary .whatsapp{border-radius:3px;background:#164a40}
+#reserva .summary .whatsapp:disabled{opacity:.72}
+#totalHelp{margin:14px 0}
+@media(max-width:365px){.room .room-foot{flex-wrap:wrap}.room .room-foot .btn{min-width:100%;width:100%}}
+@media(min-width:801px) and (max-width:1100px){.room-foot .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.hero-art,.hero-body,.pane,.gallery .photo{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="hero" id="inicio">
 <div id="view" class="hero-art" aria-hidden="true"></div>
-<nav class="nav"><a href="#inicio" class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M10 25a14 14 0 0128 0M24 1v5M12 4l3 5M3 13l5 3M36 4l-3 5M45 13l-5 3M1 27q8-5 16-1t16 0q7-4 14 0M4 34q6-4 13-1t16 0q6-3 11 0M12 39q11 6 23 0"/></svg>MARESIA</a><div class="navlinks"><a href="#tour">Tour 3D</a><a href="#acomodacoes">Acomodações</a><a href="#experiencias">Experiências</a><a href="#galeria">Galeria</a></div><a class="btn light" href="#reserva">Reservar <span>↗</span></a></nav>
+<nav class="nav"><a href="#inicio" class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M10 25a14 14 0 0128 0M24 1v5M12 4l3 5M3 13l5 3M36 4l-3 5M45 13l-5 3M1 27q8-5 16-1t16 0q7-4 14 0M4 34q6-4 13-1t16 0q6-3 11 0M12 39q11 6 23 0"/></svg>MARESIA</a><div class="navlinks" id="siteLinks"><a href="#tour">Tour 3D</a><a href="#islands">Coleção</a><a href="#acomodacoes">Acomodações</a><a href="#experiencias">Experiências</a><a href="#galeria">Galeria</a></div><a class="btn light" href="#reserva">Reservar <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><button id="menuToggle" aria-controls="siteLinks" aria-label="Menu" aria-expanded="false"></button></nav>
 <div class="hero-body reveal"><div class="ey">Pousada boutique · Costa brasileira</div><h1>O mar.<br><i>E nada mais.</i></h1>
 <div class="hero-actions"><a class="btn light" href="#tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5"/></svg> Explorar em 3D</a><a href="#acomodacoes" class="suiteLink">Ver acomodações <span>↓</span></a></div></div>
-<div class="hero-bottom"><div class="carousel"><button id="hp" aria-label="Cenário anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button><button id="hn" aria-label="Próximo cenário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-7-7m7 7-7 7"/></svg></button><span id="count">01</span><i></i><span id="caption"></span></div><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div></div></header><div class="bookingbar"><label>CHEGADA<input id="inTop" type="date"></label><label>SAÍDA<input id="outTop" type="date"></label><label>HÓSPEDES<select id="guestsTop"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><button class="btn" id="search">Encontrar estadia ↗</button></div><main><section class="section" id="tour"><div class="wrap">
-<div class="section-head"><div><div class="ey">01 / Tour interativo</div><h2>Por dentro da <i>Maresia.</i></h2></div><p>Veja a fachada, abra o teto ou entre na acomodação. Alterne entre dia e noite em cada vista.</p></div>
+<div class="hero-bottom"><div class="carousel"><button id="hp" aria-label="Cenário anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button><button id="hn" aria-label="Próximo cenário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-7-7m7 7-7 7"/></svg></button><span id="count">01</span><i></i><span id="caption"></span></div><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div></div></header><div class="bookingbar"><label>CHEGADA<input id="inTop" type="date"></label><label>SAÍDA<input id="outTop" type="date"></label><label>HÓSPEDES<select id="guestsTop"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><button class="btn" id="search">Encontrar estadia</button></div><main><section class="section" id="tour"><div class="wrap">
+<div class="section-head"><div><div class="ey">01 / Tour interativo</div><h2>Por dentro da <i>Maresia.</i></h2></div><p>Veja a fachada, abra o teto ou entre na acomodação. Alterne entre dia e noite em cada vista.<br><a class="collectionLink" href="#islands">Explorar os três projetos da coleção</a></p></div>
 <div id="choices" class="choices"></div><div class="explore">
 <div class="viewer" id="viewer">
 <div class="views" aria-label="Perspectiva da acomodação"><button data-v="0" aria-label="1 Exterior">1 · Exterior</button><button data-v="1" aria-label="2 Teto aberto">2 · Teto aberto</button><button data-v="2" aria-label="3 Primeira pessoa">3 · 1ª pessoa</button></div>
@@ -88,10 +216,35 @@ html:has(#viewer.full){overflow:hidden}
 <button type="button" id="retryView" hidden>Tentar novamente</button><div id="loadStatus" role="status" hidden></div><div class="toolrow"><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><button class="circle" id="expand" aria-label="Ampliar visualização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
 <div id="turn" tabindex="0" role="group" aria-label="Maquete da acomodação. Use as setas para girar."><div id="object"></div></div>
 <div class="dock"><button aria-label="Girar para a esquerda" id="left">↶</button><button id="topView">Vista superior</button><button id="autoTurn" aria-pressed="false" hidden>Giro 360°</button><button id="front">Frente</button><button id="right" aria-label="Girar para a direita">↷</button></div></div>
-<div class="details"><div class="ey" id="size"></div><h3 id="roomTitle"></h3><p id="description"></p><button id="look" aria-label="Ampliar o ambiente"></button><div id="nightprice"></div><p id="capacityNote" role="status" hidden></p><button id="pick" class="btn">Escolher acomodação ↗</button></div></div>
+<div class="details"><div class="ey" id="size"></div><h3 id="roomTitle"></h3><p id="description"></p><button id="look" aria-label="Ampliar o ambiente"></button><div id="nightprice"></div><p id="capacityNote" role="status" hidden></p><button id="pick" class="btn">Escolher acomodação</button></div></div>
 <div class="hint"><span id="hint">Arraste a maquete para girar em 360°. Toque na foto para ampliar.</span><span>Maquetes e imagens ilustrativas</span></div>
 <details id="walk"><summary>Caminhada livre pela Villa Oceano <span>+</span></summary><p>Use as setas para caminhar no modelo original simplificado. Este modo adicional requer WebGL.</p><iframe title="Caminhada livre pela Villa Oceano" id="walkframe"></iframe></details>
-</div></section><section class="section" id="acomodacoes"><div class="wrap"><div class="section-head"><div><div class="ey">02 / Acomodações</div><h2>Seu lugar<br><i>à beira-mar.</i></h2></div><p>Escolha a categoria que combina com a sua viagem. Valores e disponibilidade são demonstrativos.</p></div><div class="chips" id="filters" role="group" aria-label="Filtrar acomodações"><button class="chip active" data-filter="all">Todas</button><button class="chip" data-filter="2">Até 2 pessoas</button><button class="chip" data-filter="4">Para 4 pessoas</button><button class="chip" data-filter="premium">Premium</button></div><p class="fine" id="roomCount" role="status"></p><div class="roomgrid" id="rooms"></div></div></section><section class="section experience" id="experiencias"><div class="wrap expgrid"><div id="expArt"></div><div><div class="ey">03 / Personalize sua estadia</div><h2>Momentos que<br><i>ficam.</i></h2><p>De um café tranquilo a um jantar junto ao horizonte. Adicione experiências ao seu planejamento e veja o valor atualizado.</p><div class="extras" id="extras"></div></div></div></section><section class="section" id="galeria"><div class="wrap"><div class="section-head"><div><div class="ey">04 / Um olhar mais perto</div><h2>Galeria.</h2></div><p>Toque nas imagens para ampliar e navegar.</p></div><div class="gallery" id="gallery"></div></div></section><section class="section reserve" id="reserva"><div class="wrap reservegrid"><div><div class="ey">05 / Planeje sua experiência</div><h2>O horizonte<br><i>te espera.</i></h2><p>Escolha as datas, a acomodação e suas experiências. Envie o resumo pelo WhatsApp para consultar valores e disponibilidade com a pousada.</p><div class="formgrid"><label>CHEGADA<input id="inDate" type="date"></label><label>SAÍDA<input id="outDate" type="date"></label><label>HÓSPEDES<select id="guests"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><label>ACOMODAÇÃO<select id="roomSelect"><option value="">Selecione uma categoria</option></select></label></div><div class="fine" id="validation" role="status"></div></div><div class="summary"><div class="ey">Seu planejamento</div><h3>Resumo da estadia</h3><div id="summary"></div><div class="summary-total"><span>Total estimado</span><strong id="total" aria-live="polite">R$ 0,00</strong></div><p class="fine" id="totalHelp">Escolha datas válidas e uma acomodação para calcular o total com os extras.</p><button class="btn whatsapp" id="confirm" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.2-2.7-.1-.2 0-.4.1-.5l.5-.6c.1-.1.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.5 2.5.8 2.6 2.7 4.6 5.1 5.5 1.8.7 3 .4 3.7-.6.3-.4.4-1 .3-1.1 0-.2-.2-.3-.4-.4Z"/></svg> Solicitar pelo WhatsApp</button><p class="fine" id="waNote">Demo: o WhatsApp abrirá com uma mensagem pronta para você escolher um contato. Nenhuma reserva ou cobrança real.</p><div class="message" id="success" role="status"></div></div></div></section></main><footer class="footer"><div class="logo">MARESIA<small>REFÚGIO À BEIRA-MAR</small></div><p>Projeto demonstrativo de site para pousada. Identidade e valores fictícios. Imagens geradas por IA e maquetes ilustrativas. Desenvolvimento conceitual · NN Solutions.</p><a href="#inicio" class="btn light">Voltar ao topo ↑</a></footer><div class="mobile-res"><div><small>DIÁRIAS ILUSTRATIVAS A PARTIR DE</small><strong>R$ 480</strong></div><a href="#reserva" class="btn whatsapp"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.2-2.7-.1-.2 0-.4.1-.5l.5-.6c.1-.1.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.5 2.5.8 2.6 2.7 4.6 5.1 5.5 1.8.7 3 .4 3.7-.6.3-.4.4-1 .3-1.1 0-.2-.2-.3-.4-.4Z"/></svg> Planejar estadia</a></div><dialog id="modal" aria-labelledby="modalTitle" aria-describedby="galleryCount"><div class="modal-header"><span id="modalTitle" aria-live="polite">Galeria</span><button id="close" aria-label="Fechar galeria">×</button></div><div id="modalImage" tabindex="0" aria-label="Foto. Toque para ampliar e arraste para explorar."></div>
+</div></section><section id="islands" aria-labelledby="collectionTitle">
+ <div class="wrap">
+  <div class="isleHeading"><div><div class="ey">Coleção Maresia &nbsp; / &nbsp; Arquitetura em 3D</div><h2 id="collectionTitle">Entre a mata <i>e o mar.</i></h2></div>
+  <p>Visite três projetos ilustrativos da Maresia. Explore a arquitetura de cada espaço, do alto ou por dentro.</p></div>
+  <div class="isleLayout">
+   <div class="islePanel">
+    <div class="isleTabs" role="group" aria-label="Projetos em 3D">
+     <button data-island>Coral</button><button data-island>Spa</button><button data-island>Sal</button>
+    </div>
+    <div aria-live="polite"><small id="isleNo"></small><h3 id="isleTitle">Bangalô Coral</h3><p id="isleCopy"></p></div>
+    <div class="isleViews" role="group" aria-label="Vista do projeto">
+     <button data-camera>Exterior</button><button data-camera>Sem teto</button><button data-camera>Interior</button>
+    </div>
+   </div>
+   <div class="isleFrame">
+    <canvas id="isle" tabindex="0"></canvas>
+    <div hidden id="isleFallback"><img id="isleStill" alt=""><p id="staticInfo">Prévia estática · O giro requer WebGL 2.</p></div>
+    <div class="clock"><button data-time="0" aria-pressed="true">Dia</button><button data-time="1" aria-pressed="false">Noite</button></div>
+    <div class="isleTools"><button id="isleOut" aria-label="Reduzir maquete">−</button><button id="isleHome" aria-label="Restaurar vista"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button><button id="isleIn" aria-label="Ampliar maquete">+</button></div>
+    <div class="isleTip"><button id="isleSpin" aria-pressed="false">Giro 360°</button><span>Arraste para girar</span></div>
+   </div>
+  </div>
+  <div class="isleFoot">Projetos conceituais, sem opção de reserva. <a href="#acomodacoes">Ver acomodações</a></div>
+ </div>
+</section>
+<section class="section" id="acomodacoes"><div class="wrap"><div class="section-head"><div><div class="ey">02 / Acomodações</div><h2>Seu lugar<br><i>à beira-mar.</i></h2></div><p>Escolha a categoria que combina com a sua viagem. Valores e disponibilidade são demonstrativos.</p></div><div class="chips" id="filters" role="group" aria-label="Filtrar acomodações"><button class="chip active" data-filter="all">Todas</button><button class="chip" data-filter="2">Até 2 pessoas</button><button class="chip" data-filter="4">Para 4 pessoas</button><button class="chip" data-filter="premium">Premium</button></div><p class="fine" id="roomCount" role="status"></p><div class="roomgrid" id="rooms"></div></div></section><section class="section experience" id="experiencias"><div class="wrap expgrid"><div id="expArt"></div><div><div class="ey">03 / Personalize sua estadia</div><h2>Momentos que<br><i>ficam.</i></h2><p>De um café tranquilo a um jantar junto ao horizonte. Adicione experiências ao seu planejamento e veja o valor atualizado.</p><div class="extras" id="extras"></div></div></div></section><section class="section" id="galeria"><div class="wrap"><div class="section-head"><div><div class="ey">04 / Um olhar mais perto</div><h2>Galeria.</h2></div><p>Toque nas imagens para ampliar e navegar.</p></div><div class="gallery" id="gallery"></div></div></section><section class="section reserve" id="reserva"><div class="wrap reservegrid"><div><div class="ey">05 / Planeje sua experiência</div><h2>O horizonte<br><i>te espera.</i></h2><p>Escolha as datas, a acomodação e suas experiências. Envie o resumo pelo WhatsApp para consultar valores e disponibilidade com a pousada.</p><div class="formgrid"><label>CHEGADA<input id="inDate" type="date"></label><label>SAÍDA<input id="outDate" type="date"></label><label>HÓSPEDES<select id="guests"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><label>ACOMODAÇÃO<select id="roomSelect"><option value="">Selecione uma categoria</option></select></label></div><div class="fine" id="validation" role="status"></div></div><div class="summary"><div class="ey">Seu planejamento</div><h3>Resumo da estadia</h3><div id="summary"></div><div class="summary-total"><span>Total estimado</span><strong id="total" aria-live="polite">R$ 0,00</strong></div><p class="fine" id="totalHelp">Escolha datas válidas e uma acomodação para calcular o total com os extras.</p><button class="btn whatsapp" id="confirm" disabled><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.2-2.7-.1-.2 0-.4.1-.5l.5-.6c.1-.1.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.5 2.5.8 2.6 2.7 4.6 5.1 5.5 1.8.7 3 .4 3.7-.6.3-.4.4-1 .3-1.1 0-.2-.2-.3-.4-.4Z"/></svg> Solicitar pelo WhatsApp</button><p class="fine" id="waNote">Demo: o WhatsApp abrirá com uma mensagem pronta para você escolher um contato. Nenhuma reserva ou cobrança real.</p><div class="message" id="success" role="status"></div></div></div></section></main><footer class="footer"><div class="logo">MARESIA<small>REFÚGIO À BEIRA-MAR</small></div><p>Projeto demonstrativo de site para pousada. Identidade e valores fictícios. Imagens geradas por IA e maquetes ilustrativas. Desenvolvimento conceitual · NN Solutions.</p><a href="#inicio" class="btn light">Voltar ao topo ↑</a></footer><div class="mobile-res"><div><small>DIÁRIAS ILUSTRATIVAS A PARTIR DE</small><strong>R$ 480</strong></div><a href="#reserva" class="btn whatsapp"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.4-.2-3.1.8.8-3-.2-.4A8 8 0 1 1 12 20Zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-1.5-.7-2.5-1.4-3.2-2.7-.1-.2 0-.4.1-.5l.5-.6c.1-.1.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-.9 1.6-.5 2.5.8 2.6 2.7 4.6 5.1 5.5 1.8.7 3 .4 3.7-.6.3-.4.4-1 .3-1.1 0-.2-.2-.3-.4-.4Z"/></svg> Planejar estadia</a></div><dialog id="modal" aria-labelledby="modalTitle" aria-describedby="galleryCount"><div class="modal-header"><span id="modalTitle" aria-live="polite">Galeria</span><button id="close" aria-label="Fechar galeria">×</button></div><div id="modalImage" tabindex="0" aria-label="Foto. Toque para ampliar e arraste para explorar."></div>
 <div id="photoScale"><button id="smaller" aria-label="Reduzir foto">−</button><button id="natural" aria-label="Restaurar foto">100%</button><button id="larger" aria-label="Ampliar foto">+</button></div><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><div class="modal-nav"><button id="prev" aria-label="Imagem anterior">← Anterior</button><span id="galleryCount"></span><button id="next" aria-label="Próxima imagem">Próxima →</button></div></dialog><script>const TOUR='PCFkb2N0eXBlIGh0bWw+PGh0bWwgbGFuZz0icHQtQlIiPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLGluaXRpYWwtc2NhbGU9MSI+PHRpdGxlPk1BUkVTSUEg4oCUIFZpbGxhIE9jZWFubzwvdGl0bGU+PHN0eWxlPgoqe2JveC1zaXppbmc6Ym9yZGVyLWJveH1ib2R5e21hcmdpbjowO2JhY2tncm91bmQ6IzEyMmMzMDtjb2xvcjojZjhmNGU4O2ZvbnQ6MTRweCBBcmlhbCxzYW5zLXNlcmlmfSNtYXJle21heC13aWR0aDoxNDAwcHg7bWFyZ2luOmF1dG87YmFja2dyb3VuZDojMTQyZTMxO292ZXJmbG93OmhpZGRlbn0jbWFyZSBidXR0b257Zm9udDppbmhlcml0O2N1cnNvcjpwb2ludGVyO2NvbG9yOmluaGVyaXQ7Ym9yZGVyOjFweCBzb2xpZCAjZmZmZmZmNDA7YmFja2dyb3VuZDojMTUzNDM4Yjg7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxMHB4IDEycHh9I21hcmUgYnV0dG9uOmFjdGl2ZXtiYWNrZ3JvdW5kOiNjOGE1NmM7Y29sb3I6IzEyMmMzMH0jbWFyZSAuc3RhZ2V7aGVpZ2h0OmNsYW1wKDQwMHB4LDY2dmgsNjQwcHgpO3Bvc2l0aW9uOnJlbGF0aXZlO292ZXJmbG93OmhpZGRlbjtiYWNrZ3JvdW5kOmxpbmVhci1ncmFkaWVudCgjN2FiOWQyLCNlN2U3ZDMgNzMlLCNkNWJkOTEpfSNtYXJlIGNhbnZhc3t3aWR0aDoxMDAlO2hlaWdodDoxMDAlO2Rpc3BsYXk6YmxvY2s7dG91Y2gtYWN0aW9uOm5vbmU7cG9zaXRpb246YWJzb2x1dGU7aW5zZXQ6MH0jbWFyZSAub3ZlcmxheXtwb3NpdGlvbjphYnNvbHV0ZTtpbnNldDowO3BvaW50ZXItZXZlbnRzOm5vbmU7YmFja2dyb3VuZDpsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCMxMTJlMzg2ZSx0cmFuc3BhcmVudCAzNCUsdHJhbnNwYXJlbnQgNjIlLCMxNDJhMmNhYSl9I21hcmUgLnRvcHtwb3NpdGlvbjphYnNvbHV0ZTt0b3A6MTZweDtsZWZ0OjE4cHg7cmlnaHQ6MThweDtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47YWxpZ24taXRlbXM6Y2VudGVyO3BvaW50ZXItZXZlbnRzOm5vbmV9I21hcmUgLmJyYW5ke2ZvbnQ6MzBweCBHZW9yZ2lhO2xldHRlci1zcGFjaW5nOjdweH0jbWFyZSAudGFne2ZvbnQtc2l6ZTo5cHg7bGV0dGVyLXNwYWNpbmc6MnB4fSNtYXJlIC5zdGF0dXN7YmFja2dyb3VuZDojMTczNzNhYWE7cGFkZGluZzo4cHggMTBweDtib3JkZXItcmFkaXVzOjMwcHg7Zm9udC1zaXplOjEwcHh9I21hcmUgLmNhcHRpb257cG9zaXRpb246YWJzb2x1dGU7bGVmdDoxOHB4O2JvdHRvbToxMDBweDtwb2ludGVyLWV2ZW50czpub25lO3RleHQtc2hhZG93OjAgMnB4IDEycHggIzEyMmEyY30jbWFyZSBoMXtmb250OjM2cHggR2VvcmdpYTttYXJnaW46NnB4IDB9I21hcmUgLmNvbnRyb2xze3Bvc2l0aW9uOmFic29sdXRlO2JvdHRvbToxNHB4O2xlZnQ6MTRweDtyaWdodDoxNHB4O2Rpc3BsYXk6ZmxleDtqdXN0aWZ5LWNvbnRlbnQ6c3BhY2UtYmV0d2VlbjthbGlnbi1pdGVtczplbmQ7Z2FwOjhweH0jbWFyZSAucGFke2Rpc3BsYXk6Z3JpZDtncmlkLXRlbXBsYXRlLWNvbHVtbnM6cmVwZWF0KDMsNDJweCk7Z2FwOjRweH0jbWFyZSAucGFkIGJ1dHRvbntwYWRkaW5nOjA7aGVpZ2h0OjQxcHg7Zm9udC1zaXplOjIwcHg7dG91Y2gtYWN0aW9uOm5vbmU7dXNlci1zZWxlY3Q6bm9uZX0jbWFyZSAuZW50ZXJ7YmFja2dyb3VuZDojZTRjNzk4O2NvbG9yOiMxOTM1Mzc7Ym9yZGVyOjA7cGFkZGluZzoxM3B4IDE2cHg7Zm9udC13ZWlnaHQ6Ym9sZH0jbWFyZSAucGxhY2Vze3BhZGRpbmc6MTRweCAxNnB4O2Rpc3BsYXk6ZmxleDtnYXA6N3B4O292ZXJmbG93OmF1dG99I21hcmUgLnBsYWNlcyBidXR0b257d2hpdGUtc3BhY2U6bm93cmFwfSNtYXJlIC5wbGFjZXMgYnV0dG9uLmFjdGl2ZXtiYWNrZ3JvdW5kOiNlM2M0OTE7Y29sb3I6IzE3MzQzOH0jbWFyZSAuZm9vdHtkaXNwbGF5OmZsZXg7anVzdGlmeS1jb250ZW50OnNwYWNlLWJldHdlZW47Z2FwOjEwcHg7cGFkZGluZzowIDE2cHggMTRweDtjb2xvcjojYjdjOWMyO2ZvbnQtc2l6ZToxMXB4fSNtYXJlIC5mYWlse3Bvc2l0aW9uOmFic29sdXRlO2luc2V0OjQwJSAxMiUgYXV0bzt0ZXh0LWFsaWduOmNlbnRlcjtjb2xvcjojZmZmO2JhY2tncm91bmQ6IzE1MzQzODtwYWRkaW5nOjE2cHg7ZGlzcGxheTpub25lfQo8L3N0eWxlPjxib2R5PjxkaXYgaWQ9Im1hcmUiPjxkaXYgY2xhc3M9InN0YWdlIj48Y2FudmFzIGlkPSJtYyIgYXJpYS1sYWJlbD0iQ2FzYSBkZSBwcmFpYSAzRCI+PC9jYW52YXM+PGRpdiBjbGFzcz0ib3ZlcmxheSI+PC9kaXY+PGRpdiBjbGFzcz0idG9wIj48ZGl2PjxkaXYgY2xhc3M9ImJyYW5kIj5NQVJFU0lBPC9kaXY+PGRpdiBjbGFzcz0idGFnIj5WSUxMQSBPQ0VBTk8gLyBUT1VSPC9kaXY+PC9kaXY+PGRpdiBjbGFzcz0ic3RhdHVzIj7il48gVE9VUiAzRDwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9ImNhcHRpb24iPjxkaXYgY2xhc3M9InRhZyIgaWQ9Im1sIj4wMSAvIEVYVEVSSU9SPC9kaXY+PGgxIGlkPSJtdCI+w4AgYmVpcmEgZG8gYXp1bC48L2gxPjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxMXB4IiBpZD0ibWgiPkFycmFzdGUgcGFyYSBvbGhhciBhbyByZWRvci48L2Rpdj48L2Rpdj48ZGl2IGNsYXNzPSJjb250cm9scyI+PGRpdiBjbGFzcz0icGFkIj48c3Bhbj48L3NwYW4+PGJ1dHRvbiBkYXRhLW09ImYiIGFyaWEtbGFiZWw9IkFuZGFyIHBhcmEgZnJlbnRlIj7ihpE8L2J1dHRvbj48c3Bhbj48L3NwYW4+PGJ1dHRvbiBkYXRhLW09ImwiIGFyaWEtbGFiZWw9IkFuZGFyIHBhcmEgZXNxdWVyZGEiPuKGkDwvYnV0dG9uPjxidXR0b24gZGF0YS1tPSJiIiBhcmlhLWxhYmVsPSJBbmRhciBwYXJhIHRyw6FzIj7ihpM8L2J1dHRvbj48YnV0dG9uIGRhdGEtbT0iciIgYXJpYS1sYWJlbD0iQW5kYXIgcGFyYSBkaXJlaXRhIj7ihpI8L2J1dHRvbj48L2Rpdj48YnV0dG9uIGNsYXNzPSJlbnRlciIgaWQ9Im1uIj5FbnRyYXIgbmEgY2FzYSDihpc8L2J1dHRvbj48L2Rpdj48ZGl2IGNsYXNzPSJmYWlsIiBpZD0ibWYiPk8gbmF2ZWdhZG9yIG7Do28gY29uc2VndWl1IGluaWNpYXIgbyBXZWJHTC4gQWJyYSBvIGFycXVpdm8gZW0gdW0gbmF2ZWdhZG9yIGNvbXBhdMOtdmVsLjwvZGl2PjwvZGl2PjxkaXYgY2xhc3M9InBsYWNlcyIgaWQ9Im1wIj48L2Rpdj48ZGl2IGNsYXNzPSJmb290Ij48c3Bhbj5BcnJhc3RlIOKAoiBzZXRhcyBwYXJhIGNhbWluaGFyIOKAoiBzZWxlY2lvbmUgdW0gYW1iaWVudGU8L3NwYW4+PHNwYW4+TW9kZWxvIGNvbmNlaXR1YWwgwrcgTk4gU29sdXRpb25zPC9zcGFuPjwvZGl2PjwvZGl2PjxzY3JpcHQ+CigoKT0+e2NvbnN0IHE9aWQ9PmRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKSxjPXEoJ21jJyksZz1jLmdldENvbnRleHQoJ3dlYmdsJyx7YW50aWFsaWFzOnRydWUsYWxwaGE6dHJ1ZX0pO2lmKCFnKXtxKCdtZicpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJztyZXR1cm59Y29uc3QgdnM9YGF0dHJpYnV0ZSB2ZWMzIHA7YXR0cmlidXRlIHZlYzMgY29sO2F0dHJpYnV0ZSBmbG9hdCBtYXQ7dW5pZm9ybSB2ZWMzIGNhbTt1bmlmb3JtIHZlYzIgcm90O3VuaWZvcm0gZmxvYXQgYXNwO3ZhcnlpbmcgdmVjMyB2O3ZhcnlpbmcgdmVjMyB3O3ZhcnlpbmcgZmxvYXQgbTt2YXJ5aW5nIGZsb2F0IGRlcDt2b2lkIG1haW4oKXt2ZWMzIGQ9cC1jYW07ZmxvYXQgeD1kLngqY29zKHJvdC54KS1kLnoqc2luKHJvdC54KTtmbG9hdCB6PWQueCpzaW4ocm90LngpK2Queipjb3Mocm90LngpO2Zsb2F0IHk9ZC55KmNvcyhyb3QueSkteipzaW4ocm90LnkpO3o9ZC55KnNpbihyb3QueSkreipjb3Mocm90LnkpO2dsX1Bvc2l0aW9uPXZlYzQoeCoxLjM1L2FzcCx5KjEuMzUseioxLjAwMi0uMTYseik7dj1jb2w7dz1wO209bWF0O2RlcD16O31gO2NvbnN0IGZzPWBwcmVjaXNpb24gbWVkaXVtcCBmbG9hdDt2YXJ5aW5nIHZlYzMgdjt2YXJ5aW5nIHZlYzMgdzt2YXJ5aW5nIGZsb2F0IG07dmFyeWluZyBmbG9hdCBkZXA7dW5pZm9ybSBmbG9hdCB0O3ZvaWQgbWFpbigpe3ZlYzMgYT12O2Zsb2F0IG5vaXNlPWZyYWN0KHNpbihkb3QoZmxvb3Iodyo5MC4pLHZlYzMoMTIuOTg5OCw3OC4yMzMsMzcuNzE5KSkpKjQzNzU4LjU0NTMpO2lmKG0+LjUmJm08MS41KXtmbG9hdCBzPXN0ZXAoLjk1LGZyYWN0KHcueCoyLjgpKTthKj0uOTMrLjA3Km5vaXNlLS4xMipzO31pZihtPjEuNSYmbTwyLjUpe2Zsb2F0IGY9c2luKHcueiozLitzaW4ody54KjEuNikrdCoxLjgpK3Npbih3LngqNS4tdy56KjMuK3QpO2ErPXZlYzMoLjA1NSwuMDk1LC4xMCkqZjsgYSs9dmVjMyguMTIpKnBvdyhtYXgoMC4sc2luKHcueio3LitzaW4ody54KjIuKSt0KSksMTguKTt9aWYobT4yLjUmJm08My41KXthKj0uOTErLjEyKm5vaXNlO31pZihtPjMuNSYmbTw0LjUpe2EqPS45MSsuMDkqbm9pc2UtLjA4KnN0ZXAoLjk0LGZyYWN0KHcueioyLikpO31hPW1peChhLHZlYzMoLjcyLC44MywuODMpLHNtb290aHN0ZXAoMjIuLDEwMC4sZGVwKSouNzgpO2dsX0ZyYWdDb2xvcj12ZWM0KGEsMS4pO31gO2Z1bmN0aW9uIHNoYWRlcih0eXBlLHNyYyl7bGV0IHM9Zy5jcmVhdGVTaGFkZXIodHlwZSk7Zy5zaGFkZXJTb3VyY2UocyxzcmMpO2cuY29tcGlsZVNoYWRlcihzKTtpZighZy5nZXRTaGFkZXJQYXJhbWV0ZXIocyxnLkNPTVBJTEVfU1RBVFVTKSl0aHJvdyBFcnJvcihnLmdldFNoYWRlckluZm9Mb2cocykpO3JldHVybiBzfWxldCBwcj1nLmNyZWF0ZVByb2dyYW0oKTt0cnl7Zy5hdHRhY2hTaGFkZXIocHIsc2hhZGVyKGcuVkVSVEVYX1NIQURFUix2cykpO2cuYXR0YWNoU2hhZGVyKHByLHNoYWRlcihnLkZSQUdNRU5UX1NIQURFUixmcykpO2cubGlua1Byb2dyYW0ocHIpO2lmKCFnLmdldFByb2dyYW1QYXJhbWV0ZXIocHIsZy5MSU5LX1NUQVRVUykpdGhyb3cgRXJyb3IoZy5nZXRQcm9ncmFtSW5mb0xvZyhwcikpO31jYXRjaChlKXtxKCdtZicpLnN0eWxlLmRpc3BsYXk9J2Jsb2NrJztyZXR1cm59Zy51c2VQcm9ncmFtKHByKTtsZXQgZGF0YT1bXSx3YWxscz1bXTtjb25zdCByZ2I9aD0+WzAsMiw0XS5tYXAoaT0+cGFyc2VJbnQoaC5zbGljZShpLGkrMiksMTYpLzI1NSk7ZnVuY3Rpb24gZmFjZShhLGIsZCxlLGgsaz0xLG09MCl7bGV0IGNvPXJnYihoKS5tYXAoeD0+TWF0aC5taW4oMSx4KmspKTtmb3IobGV0IHB0IG9mIFthLGIsZCxhLGQsZV0pZGF0YS5wdXNoKC4uLnB0LC4uLmNvLG0pfWZ1bmN0aW9uIGJveCh4LHkseixYLFksWixoLG09MCx3YWxsPWZhbHNlKXtsZXQgYT1beCx5LHpdLGI9W1gseSx6XSxkPVtYLFksel0sZT1beCxZLHpdLGY9W3gseSxaXSxpPVtYLHksWl0saj1bWCxZLFpdLGs9W3gsWSxaXTtmYWNlKGEsYixkLGUsaCwuOTAsbSk7ZmFjZShmLGksaixrLGgsLjc1LG0pO2ZhY2UoYSxmLGssZSxoLC44MSxtKTtmYWNlKGIsaSxqLGQsaCwuOTYsbSk7ZmFjZShlLGQsaixrLGgsMS4wOCxtKTtmYWNlKGEsYixpLGYsaCwuNjUsbSk7aWYod2FsbCl3YWxscy5wdXNoKFt4LHosWCxaXSl9Y29uc3QgQj1ib3g7Y29uc3QgVz0oeCx6LFgsWix5PTMuMSk9PkIoeCwuMTIseixYLHksWiwnZjFlOWRhJywzLHRydWUpO2NvbnN0IHdvb2Q9J2E3N2M1MCcsY3JlYW09J2U2ZGZjZScsZGFyaz0nM2I0ZDQ4JzsKLy8gdGVycmFpbiwgc2hvcmUgYW5kIG9jZWFuCkIoLTEyMCwtLjI4LC0xMDAsMTIwLC0uMDQsMTgsJ2RkYzU5ZCcsMyk7QigtMTIwLC0uMzQsMTcuOCwxMjAsLS4xMiwxMDAsJzJhOGU5ZScsMik7QigtMzAsLS4wNSwxNi40LDMwLDAsMTcuOSwnZTZkNmI2JywzKTtCKC05LDAsLTgsOSwuMTIsMTQsJ2M0YWE4MicsMSk7QigtNS40LC4xMiwtLjMsNS40LC4yNyw5LjQsJ2RmY2NiMScsMSk7QigtNS42LDMuMTIsLS41LDUuNiwzLjQzLDkuNiwnZWVlNWQ0JywzKTtCKC01LjgsMy40MywtLjcsNS44LDMuNTgsOS44LCdhNjg0NjInLDEpOwovLyBmYWNhZGUgYW5kIHNpZGUgd2FsbHMsIG9wZW4gZG9vcndheSBhbmQgd2luZG93cwpXKC01LjQsMCwtMS4zLC4xOSk7VygxLjMsMCw1LjQsLjE5KTtCKC0xLjMsMi42NSwwLDEuMywzLjEyLC4yMix3b29kKTtXKC01LjQsMCwtNS4xOSwyLjQpO1coLTUuNCw1LC01LjE5LDkuMyk7Vyg1LjE5LDAsNS40LDIuNCk7Vyg1LjE5LDUsNS40LDkuMyk7Zm9yKGxldCB4IG9mIFstNS40LDUuMTldKXtCKHgsLjI3LDIuNCx4Ky4yMSwuNjMsNSwnZTZkZGNjJyk7Qih4LDIuNjIsMi40LHgrLjIxLDMuMTIsNSwnZTZkZGNjJyk7Zm9yKGxldCB6IG9mIFsyLjQsMy43LDQuOV0pQih4LC42Myx6LHgrLjIyLDIuNjIseisuMDY1LGRhcmspfVcoLTUuNCw5LjEyLC00LjgsOS4zNSk7Vyg0LjgsOS4xMiw1LjQsOS4zNSk7Zm9yKGxldCB4IG9mIFstNC44LC0xLjgsMS44LDQuNzJdKUIoeCwuMjcsOS4xMix4Ky4wOCwzLjEyLDkuMjUsZGFyayk7QigtNC44LDIuNzIsOS4xMiw0LjgsMy4xMiw5LjMsd29vZCk7VygtNS4xOSw0LjEsLTIuMDUsNC4yOCk7VygtLjY1LDQuMSwuNiw0LjI4KTtXKDEuOTUsNC4xLDUuMTksNC4yOCk7VyguNTUsNi4xLC43Miw5LjEyKTtmb3IobGV0IHggb2YgWy01LjA1LC00LjcsLTQuMzUsLTQsLTMuNjUsLTMuMywtMi45NSwyLjk1LDMuMywzLjY1LDQsNC4zNSw0LjcsNS4wNV0pQih4LC4yNywtLjA4LHgrLjEwLDMuMTIsLjAyLHdvb2QsMSk7QigtMS4zMywuMjcsLS4wNCwtMS4yMywyLjY1LC4xOSxkYXJrKTtCKDEuMjMsLjI3LC0uMDQsMS4zMywyLjY1LC4xOSxkYXJrKTsKLy8gbGl2aW5nIHJvb20gZnVybml0dXJlIGFuZCB0ZXh0aWxlCkIoLTMuOSwuMjgsLjksLS45LC4zMSwzLjUsJ2E2OWI4MicsMyk7QigtMy44NSwuMzEsMS4wNSwtMy4xLC42NywzLjM1LGNyZWFtKTtCKC0zLjkxLC42NSwxLjA1LC0zLjY2LDEuMTIsMy4zNSxjcmVhbSk7Zm9yKGxldCB6IG9mIFsxLjA1LDMuMTJdKUIoLTMuOSwuNjUseiwtMy4wNSwuOTEseisuMjIsY3JlYW0pO2ZvcihsZXQgeiBvZiBbMS4yOCwyLjAyLDIuNzVdKUIoLTMuNjIsLjY3LHosLTMuMTUsLjc5LHorLjU1LCdmM2ViZGMnKTtCKC0yLjcyLC4zMSwxLjYyLC0yLjYxLC42NiwyLjY1LGRhcmspO0IoLTEuNjcsLjMxLDEuNjIsLTEuNTYsLjY2LDIuNjUsZGFyayk7QigtMi43OCwuNjYsMS41NSwtMS40OCwuNzYsMi43Mix3b29kLDEpO0IoLTIuNTUsLjc2LDEuODUsLTIuMiwuODEsMi4xMiwnZDhkMWI4Jyk7QigtMi4xMiwuNzYsMi4wMiwtMS45NCwuOTMsMi4xOSwnNzQ5MDc4Jyk7QigzLjMsLjI4LC44LDQuNywuNDIsMy4wLHdvb2QpO0IoNC41OCwuNDIsMS4wMiw0LjY4LDEuNjQsMi43OCwnMjYzNjNhJyk7Qig0LjU1LC40NSwxLjEyLDQuNTgsMS41OCwyLjY4LCczNjRiNTEnKTtCKDEuNSwuMjgsMS4wMywyLjQ1LC42NiwyLjEsJ2M4YWY4NCcpO0IoMS41LC42NSwxLjAyLDEuNywxLjEzLDIuMSwnYzhhZjg0Jyk7Ci8vIGJlZHJvb20KQigtNC42NSwuMjcsNS4yLC0yLjAsLjMxLDguNzUsJ2M3YmFhMCcsMyk7QigtNC41LC4zMSw2LjY1LC0yLjEsLjYzLDguODIsd29vZCk7QigtNC40NywuNjMsNi42NSwtMi4xMywuODksOC43OSwnZWVlOGRjJyk7QigtNC40OSwuODksNi42NSwtMi4xMSwxLjAyLDcuOTUsJ2I4YzljMScpO0IoLTQuNDUsLjg5LDguMSwtMy4zOCwxLjEwLDguNjUsJ2ZmZjRlNScpO0IoLTMuMjQsLjg5LDguMSwtMi4xNywxLjEsOC42NSwnZmZmNGU1Jyk7QigtNC42NSwuMyw4LjgyLC0xLjk1LDEuNDMsOS4wMix3b29kLDEpO0IoLTUuMCwuMjcsOC4wNSwtNC42NSwuODUsOC43OCx3b29kKTtCKC0xLjg1LC4yNyw4LjA1LC0xLjEsLjg1LDguNzgsd29vZCk7QigtMS42MywuODUsOC4yNSwtMS4zNSwxLjIsOC41NCwnZTZjNzkyJyk7Ci8vIGtpdGNoZW4gYW5kIGlzbGFuZApCKDQuMzUsLjI3LDQuNjUsNS4xMywxLjEyLDguNzUsd29vZCwxKTtCKDQuMywxLjEyLDQuNTksNS4xNywxLjIzLDguOCwnZjRmMGU0JywzKTtmb3IobGV0IHo9NC44O3o8OC42O3orPS42NSlCKDQuMywuNix6LDQuMzMsLjY3LHorLjI4LGRhcmspO0IoNC4zNiwxLjIzLDcuMjgsNS4wNCwxLjI5LDguMTgsJzc4ODY4MScpO0IoNC42NywxLjI5LDcuNyw0LjczLDEuNjUsNy43NixkYXJrKTtCKDEuOSwuMjcsNi4yLDMuMTUsMS4wOCw4LjMsd29vZCwxKTtCKDEuNzUsMS4wOCw2LjA1LDMuMzEsMS4yMyw4LjQ1LCdlZGU5ZGYnLDMpO2ZvcihsZXQgeiBvZiBbNi40NSw3LjM1XSl7QigxLjE1LC4yOCx6LDEuMjIsLjc1LHorLjA4LGRhcmspO0IoMS41NSwuMjgseiwxLjYyLC43NSx6Ky4wOCxkYXJrKTtCKDEuMDUsLjc1LHotLjE2LDEuNywuODcseisuNDQsJ2E0ODY2NCcpO30KLy8gdGVycmFjZSBhbmQgcG9vbApCKC01LjMsLjEyLDkuNDUsNS4zLC4yNywxMy45LHdvb2QsMSk7QigtMy44NSwuMjUsMTEuMiwzLjg1LC4zNywxMy44NSwnZTlkZmM3Jyk7QigtMy41OCwuMzcsMTEuNDUsMy41OCwuMzg1LDEzLjU4LCczZWE2YjQnLDIpO2ZvcihsZXQgeCBvZiBbLTQuNTUsNC4wXSl7Qih4LC4yNywxMC4wNSx4Ky42NSwuNDUsMTEuMTUsY3JlYW0pO0IoeCwuNDUsMTAuMDYseCsuNjUsLjg2LDEwLjM3LGNyZWFtKX1CKC01LjEsLjI3LDEzLjEsLTQuOSwxLjA1LDEzLjMsd29vZCk7Qig0LjksLjI3LDEzLjEsNS4xLDEuMDUsMTMuMyx3b29kKTsKZnVuY3Rpb24gcGFsbSh4LHosaCl7Qih4LS4xMywwLHotLjEzLHgrLjEzLGgseisuMTMsJzhmNzc1NycsMyk7Zm9yKGxldCBpPTA7aTw5O2krKyl7bGV0IGE9aSpNYXRoLlBJKjIvOSxkeD1NYXRoLmNvcyhhKSxkej1NYXRoLnNpbihhKSxsPTIuMSsoaSUzKSouMjg7ZmFjZShbeCxoLHpdLFt4K2R4KmwqLjU1LWR6Ki4zNCxoKy4zNSx6K2R6KmwqLjU1K2R4Ki4zNF0sW3grZHgqbCxoLS42Mix6K2R6KmxdLFt4K2R4KmwqLjU1K2R6Ki4zNCxoKy4zNSx6K2R6KmwqLjU1LWR4Ki4zNF0saSUyPyc1NDdjNDYnOiczZTY5NDQnLDEsMyl9fWZvcihsZXQgW3gseixoXSBvZiBbWy03LDEsNC40XSxbNywyLDQuN10sWy03LDExLDQuOF0sWzcsMTMsNS4yXSxbLTEwLDE1LDRdLFsxMCwxNSw0LjVdXSlwYWxtKHgseixoKTtmb3IobGV0IHggb2YgWy02LjUsNi41XSlmb3IobGV0IHogb2YgWy0yLDQsOF0pe0IoeC0uMzMsLjEyLHotLjMzLHgrLjMzLC42NSx6Ky4zMywnYjZhMTg3JywzKTtmb3IobGV0IGk9MDtpPDU7aSsrKUIoeC0uMjIraSouMDgsLjY1LHotLjE2LHgtLjEzK2kqLjA4LDEuMDIrKGklMikqLjIseisuMTYsJzU5NzY0ZScsMyl9CmxldCBidWY9Zy5jcmVhdGVCdWZmZXIoKTtnLmJpbmRCdWZmZXIoZy5BUlJBWV9CVUZGRVIsYnVmKTtnLmJ1ZmZlckRhdGEoZy5BUlJBWV9CVUZGRVIsbmV3IEZsb2F0MzJBcnJheShkYXRhKSxnLlNUQVRJQ19EUkFXKTtmb3IobGV0IFtuLHMsb10gb2YgW1sncCcsMywwXSxbJ2NvbCcsMywxMl0sWydtYXQnLDEsMjRdXSl7bGV0IGE9Zy5nZXRBdHRyaWJMb2NhdGlvbihwcixuKTtnLmVuYWJsZVZlcnRleEF0dHJpYkFycmF5KGEpO2cudmVydGV4QXR0cmliUG9pbnRlcihhLHMsZy5GTE9BVCxmYWxzZSwyOCxvKX1sZXQgVT17fTtmb3IobGV0IG4gb2YgWydjYW0nLCdyb3QnLCdhc3AnLCd0J10pVVtuXT1nLmdldFVuaWZvcm1Mb2NhdGlvbihwcixuKTtnLmVuYWJsZShnLkRFUFRIX1RFU1QpO2cuY2xlYXJDb2xvcigwLDAsMCwwKTtsZXQgcGxhY2VzPVtbJ0V4dGVyaW9yJywnw4AgYmVpcmEgZG8gYXp1bC4nLC01LjUsLTgsLjU1LC0uMDJdLFsnU2FsYScsJ0VudHJlLiBBIGNhc2Egw6kgc3VhLicsMCwxLjQ1LC4xOCwwXSxbJ1N1w610ZScsJ0Fjb3JkZSBjb20gbyBtYXIuJywtMS42NSw1LjMsLS41OCwwXSxbJ0NvemluaGEnLCdTYWJvcmVzIMOgIGJlaXJhLW1hci4nLDMuNiw1LjE1LC0uMjgsMF0sWydQaXNjaW5hJywnTyBob3Jpem9udGUgw6kgaW5maW5pdG8uJywwLDEwLjEsMCwtLjA5XV0sY3VyPTAscG9zPVstNS41LC04LC41NSwtLjAyXSxnb2FsPW51bGwsa2V5cz17fSxkcmFnPW51bGw7ZnVuY3Rpb24gY2hvb3NlKGkpe2N1cj1pO2xldCBwPXBsYWNlc1tpXTtnb2FsPXAuc2xpY2UoMik7cSgnbWwnKS50ZXh0Q29udGVudD1TdHJpbmcoaSsxKS5wYWRTdGFydCgyLCcwJykrJyAvICcrcFswXS50b1VwcGVyQ2FzZSgpO3EoJ210JykudGV4dENvbnRlbnQ9cFsxXTtxKCdtbicpLnRleHRDb250ZW50PWk9PT0wPydFbnRyYXIgbmEgY2FzYSDihpcnOmk9PT00PydWb2x0YXIgw6AgZW50cmFkYSDihpcnOidQcsOzeGltbyBhbWJpZW50ZSDihpcnO1suLi5xKCdtcCcpLmNoaWxkcmVuXS5mb3JFYWNoKChiLGopPT5iLmNsYXNzTGlzdC50b2dnbGUoJ2FjdGl2ZScsaT09PWopKX1xKCdtcCcpLmlubmVySFRNTD1wbGFjZXMubWFwKChwLGkpPT5gPGJ1dHRvbiBjbGFzcz0iJHtpPT09MD8nYWN0aXZlJzonJ30iPiR7cFswXX08L2J1dHRvbj5gKS5qb2luKCcnKTtbLi4ucSgnbXAnKS5jaGlsZHJlbl0uZm9yRWFjaCgoYixpKT0+Yi5vbmNsaWNrPSgpPT5jaG9vc2UoaSkpO3EoJ21uJykub25jbGljaz0oKT0+Y2hvb3NlKChjdXIrMSklcGxhY2VzLmxlbmd0aCk7Yy5vbnBvaW50ZXJkb3duPWU9PntkcmFnPVtlLmNsaWVudFgsZS5jbGllbnRZXTtnb2FsPW51bGw7Yy5zZXRQb2ludGVyQ2FwdHVyZShlLnBvaW50ZXJJZCl9O2Mub25wb2ludGVybW92ZT1lPT57aWYoIWRyYWcpcmV0dXJuO3Bvc1syXSs9KGRyYWdbMF0tZS5jbGllbnRYKSouMDA1O3Bvc1szXT1NYXRoLm1heCgtLjY1LE1hdGgubWluKC42NSxwb3NbM10rKGUuY2xpZW50WS1kcmFnWzFdKSouMDA0KSk7ZHJhZz1bZS5jbGllbnRYLGUuY2xpZW50WV19O2Mub25wb2ludGVydXA9Yy5vbnBvaW50ZXJjYW5jZWw9KCk9PmRyYWc9bnVsbDtkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcjbWFyZSBbZGF0YS1tXScpLmZvckVhY2goYj0+e2xldCBrPWIuZGF0YXNldC5tO2Iub25wb2ludGVyZG93bj1lPT57ZS5wcmV2ZW50RGVmYXVsdCgpO2Iuc2V0UG9pbnRlckNhcHR1cmUoZS5wb2ludGVySWQpO2tleXNba109dHJ1ZTtnb2FsPW51bGx9O2Iub25wb2ludGVydXA9Yi5vbnBvaW50ZXJjYW5jZWw9Yi5vbmxvc3Rwb2ludGVyY2FwdHVyZT0oKT0+a2V5c1trXT1mYWxzZX0pO2NvbnN0IGttPXtBcnJvd1VwOidmJyx3OidmJyxBcnJvd0Rvd246J2InLHM6J2InLEFycm93TGVmdDonbCcsYTonbCcsQXJyb3dSaWdodDoncicsZDoncid9O3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdrZXlkb3duJyxlPT57aWYoa21bZS5rZXldJiZkb2N1bWVudC5hY3RpdmVFbGVtZW50Py50YWdOYW1lIT09J0lOUFVUJyl7ZS5wcmV2ZW50RGVmYXVsdCgpO2tleXNba21bZS5rZXldXT10cnVlO2dvYWw9bnVsbH19KTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigna2V5dXAnLGU9PntpZihrbVtlLmtleV0pa2V5c1trbVtlLmtleV1dPWZhbHNlfSk7ZnVuY3Rpb24gb2soeCx6KXtyZXR1cm4geD4tMTEmJng8MTEmJno+LTEyJiZ6PDE0JiYgIXdhbGxzLnNvbWUodz0+eD53WzBdLS4xNiYmeDx3WzJdKy4xNiYmej53WzFdLS4xNiYmejx3WzNdKy4xNil9bGV0IHByZXY9MDtmdW5jdGlvbiB0aWNrKHQpe2xldCBkdD1NYXRoLm1pbiguMDUsKHQtcHJldikvMTAwMHx8LjAxNik7cHJldj10O2lmKGdvYWwpe2xldCBkPU1hdGguaHlwb3QoZ29hbFswXS1wb3NbMF0sZ29hbFsxXS1wb3NbMV0pO2lmKGQ8LjAzNSl7cG9zPWdvYWwuc2xpY2UoKTtnb2FsPW51bGx9ZWxzZXtsZXQgcz1NYXRoLm1pbigxLGR0KjQpO2ZvcihsZXQgaj0wO2o8NDtqKyspcG9zW2pdKz0oZ29hbFtqXS1wb3Nbal0pKnN9fWVsc2V7bGV0IGY9KGtleXMuZj8xOjApLShrZXlzLmI/MTowKSxyPShrZXlzLnI/MTowKS0oa2V5cy5sPzE6MCkseD1wb3NbMF0rKE1hdGguc2luKHBvc1syXSkqZitNYXRoLmNvcyhwb3NbMl0pKnIpKmR0KjIuNSx6PXBvc1sxXSsoTWF0aC5jb3MocG9zWzJdKSpmLU1hdGguc2luKHBvc1syXSkqcikqZHQqMi41O2lmKG9rKHgscG9zWzFdKSlwb3NbMF09eDtpZihvayhwb3NbMF0seikpcG9zWzFdPXp9bGV0IGRwcj1NYXRoLm1pbigxLjYsd2luZG93LmRldmljZVBpeGVsUmF0aW98fDEpLHc9TWF0aC5tYXgoMSxNYXRoLnJvdW5kKGMuY2xpZW50V2lkdGgqZHByKSksaD1NYXRoLm1heCgxLE1hdGgucm91bmQoYy5jbGllbnRIZWlnaHQqZHByKSk7aWYoYy53aWR0aCE9PXd8fGMuaGVpZ2h0IT09aCl7Yy53aWR0aD13O2MuaGVpZ2h0PWh9Zy52aWV3cG9ydCgwLDAsdyxoKTtnLmNsZWFyKGcuQ09MT1JfQlVGRkVSX0JJVHxnLkRFUFRIX0JVRkZFUl9CSVQpO2cudW5pZm9ybTNmKFUuY2FtLHBvc1swXSwxLjg1LHBvc1sxXSk7Zy51bmlmb3JtMmYoVS5yb3QscG9zWzJdLHBvc1szXSk7Zy51bmlmb3JtMWYoVS5hc3Asdy9oKTtnLnVuaWZvcm0xZihVLnQsdC8xMDAwKTtnLmRyYXdBcnJheXMoZy5UUklBTkdMRVMsMCxkYXRhLmxlbmd0aC83KTtyZXF1ZXN0QW5pbWF0aW9uRnJhbWUodGljayl9cmVxdWVzdEFuaW1hdGlvbkZyYW1lKHRpY2spfSkoKTsKPC9zY3JpcHQ+PC9ib2R5PjwvaHRtbD4K';const $=id=>document.getElementById(id), money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const rooms=[{id:'brisa',name:'Suíte Brisa',capacity:2,price:480,tag:'Essencial',size:'32 m²',desc:'Conforto intimista, tons naturais e varanda.',image:'suite'},{id:'horizonte',name:'Suíte Horizonte',capacity:2,price:690,tag:'Premium',size:'48 m²',desc:'Espaço generoso para descansar com vista do mar.',image:'horizonte'},{id:'villa',name:'Villa Oceano',capacity:4,price:1150,tag:'Exclusiva',size:'92 m²',desc:'Experiência completa com sala e área privativa.',image:'villa'}];const extras=[{name:'Café especial na varanda',desc:'Uma experiência para a estadia',price:90},{name:'Jantar à beira-mar',desc:'Uma experiência para a estadia',price:220},{name:'Ritual de relaxamento',desc:'Uma experiência para a estadia',price:160}];let filter='all',selected='',added=new Set();
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};const today=localDate(new Date());let a=new Date();a.setDate(a.getDate()+1);let b=new Date(a);b.setDate(b.getDate()+2);for(const k of ['inDate','inTop']){$(k).min=today;$(k).value=localDate(a)}for(const k of ['outDate','outTop']){$(k).value=localDate(b);$(k).required=true}
@@ -129,7 +282,7 @@ for(const chip of $('filters').children){
 }
 const list=rooms.filter(r=>(filter==='all'||filter==='premium'&&r.tag!=='Essencial'||filter==='2'&&r.capacity===2||filter==='4'&&r.capacity===4)&&r.capacity>=guests);
 $('roomCount').textContent=list.length+(list.length===1?' acomodação':' acomodações')+' para '+guests+(guests===1?' hóspede':' hóspedes');
-$('rooms').innerHTML=list.length?list.map(r=>`<article class="room"><div class="imgwrap">${imageMarkup(r.image,`Ilustração de ${r.name}`,900)}<span class="tag">${r.tag.toUpperCase()}</span></div><div class="room-content"><div class="ey">${r.size} · ATÉ ${r.capacity} HÓSPEDES</div><h3>${r.name}</h3><p>${r.desc}</p><button class="visit" aria-label="Ver em 3D · ${r.name}" data-visit="${r.id}">Ver em 3D ↗</button><div class="room-foot"><span class="price">${money(r.price)}<small>POR NOITE</small></span><button class="btn ${selected===r.id?'outline':''}" aria-label="${selected===r.id?'Selecionada':'Selecionar'} · ${r.name}" data-room="${r.id}">${selected===r.id?'Selecionada ✓':'Selecionar ↗'}</button></div></div></article>`).join(''):'<p>Nenhuma categoria corresponde aos filtros. Experimente selecionar todas.</p>';}
+$('rooms').innerHTML=list.length?list.map(r=>`<article class="room"><div class="imgwrap">${imageMarkup(r.image,`Ilustração de ${r.name}`,900)}<span class="tag">${r.tag.toUpperCase()}</span></div><div class="room-content"><div class="ey">${r.size} · ATÉ ${r.capacity} HÓSPEDES</div><h3>${r.name}</h3><p>${r.desc}</p><button class="visit" aria-label="Ver em 3D · ${r.name}" data-visit="${r.id}">Ver em 3D</button><div class="room-foot"><span class="price">${money(r.price)}<small>POR NOITE</small></span><button class="btn ${selected===r.id?'outline':''}" aria-label="${selected===r.id?'Selecionada':'Selecionar'} · ${r.name}" data-room="${r.id}">${selected===r.id?'Selecionada ✓':'Selecionar'}</button></div></div></article>`).join(''):'<p>Nenhuma categoria corresponde aos filtros. Experimente selecionar todas.</p>';}
 function renderOptions(){$('roomSelect').innerHTML='<option value="">Selecione uma categoria</option>'+rooms.filter(r=>r.capacity>=+$('guests').value).map(r=>`<option value="${r.id}">${r.name}</option>`).join('');$('roomSelect').value=selected}
 $('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.filter;renderRooms()};$('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const r=rooms.find(x=>x.id===b.dataset.room);if(r.capacity<+$('guests').value){$('validation').textContent='Esta acomodação não comporta o número de hóspedes. Escolha outra categoria.';moveToSection('reserva');return}selected=r.id;renderRooms();renderOptions();update();moveToSection('reserva')};$('roomSelect').onchange=()=>{selected=$('roomSelect').value;renderRooms();update()};$('search').onclick=()=>{sync('top');if(!$('inTop').reportValidity()||!$('outTop').reportValidity())return;filter='all';renderRooms();moveToSection('acomodacoes')};for(const k of ['inTop','outTop','guestsTop'])$(k).onchange=()=>sync('top');for(const k of ['inDate','outDate','guests'])$(k).onchange=()=>sync('main');
 function renderExtras(){$('extras').innerHTML=extras.map((e,i)=>`<div class="extra"><div><b>${e.name}</b><small>${e.desc} · ${money(e.price)}</small></div><button class="${added.has(i)?'active':''}" aria-label="${added.has(i)?'Remover':'Adicionar'} ${e.name}" aria-pressed="${added.has(i)}" data-extra="${i}">${added.has(i)?'✓':'+'}</button></div>`).join('')};$('extras').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.extra;added.has(i)?added.delete(i):added.add(i);renderExtras();update();$('extras').querySelector('[data-extra="'+i+'"]').focus({preventScroll:true})};
@@ -157,7 +310,7 @@ new MutationObserver(adjust).observe($('rooms'),{childList:true});
 function photo(el,i){el.innerHTML=imageMarkup(paths[i],labels[i]);fit(el.firstChild)}
 let slide=0;
 function hero(d){
- slide=(slide+d+4)%4;
+ slide=(slide+d+4)%4;document.querySelector('.carousel').style.setProperty('--progress',25*(slide+1)+'%');
  const parent=$('view'),old=parent.lastElementChild;
  parent.insertAdjacentHTML('beforeend',imageMarkup(paths[slide],labels[slide]));
  fit(parent.lastChild);if(old){parent.lastChild.classList.add('enter');setTimeout(()=>old.remove(),700)}
@@ -228,7 +381,7 @@ function syncTourCapacity(){
  const fits=guests<=room.capacity;
  note.hidden=fits;
  note.textContent=fits?'':room.name+' recebe até '+room.capacity+' pessoas. Para '+guests+' hóspedes, conheça a Villa Oceano.';
- button.textContent=fits?'Escolher acomodação ↗':'Ver Villa Oceano em 3D ↗';
+ button.textContent=fits?'Escolher acomodação':'Ver Villa Oceano em 3D';
  if(fits)button.removeAttribute('aria-describedby');
  else button.setAttribute('aria-describedby','capacityNote');
 }
@@ -464,6 +617,333 @@ $('gallery').onclick=e=>{const btn=e.target.closest('button');if(btn)gallery(+bt
 $('look').onclick=()=>gallery(cur+1);$('close').onclick=()=>$('modal').close();$('prev').onclick=()=>gallery(galleryIndex-1);$('next').onclick=()=>gallery(galleryIndex+1);
 $('modal').onkeydown=e=>{if(e.key==='ArrowLeft')gallery(galleryIndex-1);if(e.key==='ArrowRight')gallery(galleryIndex+1)};
 const mobile=document.querySelector('.mobile-res');
-function positionBar(){mobile.classList.toggle('hide',scrollY<innerHeight*.66||$('reserva').getBoundingClientRect().top<innerHeight||$('tour').getBoundingClientRect().bottom>40)}
+function positionBar(){mobile.classList.toggle('hide',scrollY<innerHeight*.66||$('reserva').getBoundingClientRect().top<innerHeight||$('islands').getBoundingClientRect().bottom>40)}
 window.addEventListener('scroll',positionBar,{passive:true});positionBar();adjust();
+</script><script>
+(()=>{
+ const btn=document.getElementById('menuToggle'),links=document.getElementById('siteLinks');
+ function show(open){
+  btn.setAttribute('aria-expanded',String(open));links.classList.toggle('open',open);
+  if(open)links.querySelector('a').focus({preventScroll:true});
+ }
+ btn.onclick=()=>show(!links.classList.contains('open'));
+ document.addEventListener('click',e=>{if(!btn.contains(e.target))show(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){show(false);btn.focus()}});
+ document.addEventListener('focusin',e=>{if(!links.contains(e.target)&&e.target!==btn)show(false)});
+})();
+(()=>{
+const $=id=>document.getElementById(id),c=$('isle'),panel=$('islands'),tabs=[...panel.querySelectorAll('[data-island]')],views=[...panel.querySelectorAll('[data-camera]')];
+const places=[
+ ['Bangalô Coral','Uma cama de dossel sob a trama de madeira. No deque, uma piscina de borda infinita se abre para o mar.',[.69,1.46,2.1,.32,.21]],
+ ['Spa da Pedra','Um jardim de palmeiras envolve o banho circular. A luz atravessa o pergolado e desenha listras no piso de pedra.',[1.65,1.72,3.32,.69,.46]],
+ ['Pavilhão Sal','Uma mesa para oito à sombra das ripas de madeira. Ao fundo, a cozinha aberta acompanha o ritmo do jantar.',[-2.47,1.54,2.93,-.64,.24]]
+];
+let scene=0,view=0,night=false,yaw=.59,tilt=.48,zoom=1,roof=true,frame=0,drag,active=false,gl,draw,build;
+const PI=Math.PI,tau=2*PI,clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+function geometry(){
+ let mesh=[];
+ const col=s=>s.match(/../g).map(x=>parseInt(x,16)/255);
+ function tri(a,b,c,color,m=0){
+  const [x,y,z]=b.map((v,i)=>v-a[i]),[u,v,w]=c.map((q,i)=>q-a[i]),n=[y*w-z*v,z*u-x*w,x*v-y*u],l=Math.hypot(...n)||1;
+  const attr=[...n.map(k=>k/l),...col(color),m];
+  for(const p of [a,b,c])mesh.push(...p,...attr)
+ }
+ function quad(a,b,c,d,k,m){tri(a,b,c,k,m);tri(a,c,d,k,m)}
+ const teak='a86e43',walnut='654230',cream='fff1d7',stone='ddcbb1',dark='372e26',gold='ce9452',aqua='397970',leaf='376342';
+ function box(x,y,z,w,h,d,k=teak,m=1,r=0){
+  const p=[];
+  for(let i=0;i<8;i++){
+   const a=(i&1?.5:-.5)*w,b=(i&4?.5:-.5)*d;
+   p.push([x+a*Math.cos(r)-b*Math.sin(r),y+(i&2?h:0),z+a*Math.sin(r)+b*Math.cos(r)])
+  }
+  for(const [a,b,c,d] of [[0,1,5,4],[2,6,7,3],[0,2,3,1],[4,5,7,6],[1,3,7,5],[0,4,6,2]])quad(p[a],p[b],p[c],p[d],k,m)
+ }
+ function pot(x,y,z,r,R,h,k,m=0,n=24,cap=true){
+  const p=(i,a,b)=>[x+a*Math.cos(i*tau/n),y+b,z+a*Math.sin(i*tau/n)];
+  for(let i=0;i<n;i++){
+   quad(p(i,r,0),p(i,R,h),p(i+1,R,h),p(i+1,r,0),k,m);
+   if(cap)tri([x,y+h,z],p(i+1,R,h),p(i,R,h),k,m)
+  }
+ }
+ function plant(x,z,h,y=0){
+  pot(x,y,z,.22,.32,.48,'af744e');pot(x,y+.48,z,.29,.29,.015,dark);
+  pot(x,y+.48,z,.08,.045,h-.48,walnut,1,9);
+  for(let j=0;j<17;j++){
+   const a=j*2.4,l=(.36+.08*(j%5))*h;
+   function v(t,s){let b=l*t,g=Math.sin(PI*t)*s*.12*l;return[x+Math.cos(a)*b-Math.sin(a)*g,y+h+l*(.34*Math.sin(PI*t)+(.4-(j%6)*.18)*t)-Math.abs(g)*.45,z+Math.sin(a)*b+Math.cos(a)*g]}
+   for(let i=0;i<6;i++)for(let s of [-1,1])quad(v(i/6,0),v((i+1)/6,0),v((i+1)/6,s),v(i/6,s),s===1?leaf:'628052')
+  }
+ }
+ function lantern(x,z,y,r=.32){
+  pot(x,y+.4,z,.014,.014,Math.max(.01,3.1-y-.4),dark);
+  pot(x,y,z,r*.96,r,.1,gold,4);pot(x,y+.1,z,r,r*.38,.3,'e9b76c',4);
+  for(let i=0;i<6;i++)pot(x,y+.06*i,z,r*(1.02-.1*i),r*(1.02-.1*i),.014,walnut,1)
+ }
+ function lounger(x,z){
+  box(x,.02,z,1,.19,2.05,walnut);box(x,.21,z,.96,.15,2,cream,0);
+  box(x,.36,z-.64,.81,.14,.39,'e8d9be',0);box(x,.37,z+.41,.98,.036,.46,aqua,0)
+ }
+ function pool(x,z,w,d){
+  box(x,.01,z,w+.3,.14,d+.3,stone,0);box(x,.15,z,w,.04,d,'2dabb0',2);
+  for(let i=0;i<3;i++)box(x-w/2+.24+i*.24,.19,z-.3,.22,.015,d*.47,'80c5bd',0)
+ }
+ box(0,-.35,0,8,.33,7.6,walnut);
+ for(let j=0;j<38;j++)box(0,-.026,-3.7+j*.2,8,.026,.194,scene===1?stone:j%3?'c69062':'ba8458',scene===1?0:1);
+ for(let x of [-3.6,0,3.6])for(let z of [-3.5,3.5])pot(x,-1,z,.16,.16,.7,walnut);
+ const wall=(x,z,w,d)=>box(x,0,z,w,3,d,stone,0);
+ for(let x of [-3.45,3.45])for(let z of [-3.25,1.18])box(x,0,z,.17,3.15,.17,walnut);
+ wall(0,-3.35,7,.18);
+ for(let i=-20;i<=20;i++)box(i*.164,0,-3.21,.066,3.04,.12,scene===1?'c5ae93':teak);
+ for(let x of [-3.45,3.45]){
+  box(x,2.94,-1.06,.21,.18,4.7,walnut);
+  for(let j=0;j<12;j++)box(x,0,-3+j*.19,.11,2.99,.084,teak);
+ }
+ for(let z of [-3.25,1.18])box(0,2.93,z,7.3,.19,.18,walnut);
+ if(scene===0){
+  box(-.85,.016,-1.25,3.8,.04,3.55,'e8d6b2',3);
+  box(-.85,.08,-1.68,2.28,.32,2.46,walnut);
+  box(-.85,.4,-1.68,2.22,.28,2.4,cream,0);
+  box(-.85,.68,-1.15,2.25,.09,1.4,'f6f0e2',0);box(-.85,.77,-.79,2.27,.05,.53,aqua,3);
+  for(let x of [-1.4,-.3]){box(x,.68,-2.45,.96,.22,.59,cream,0);box(x,.7,-2.13,.67,.2,.22,'d7b68a',0)}
+  for(let x of [-2.07,.37]){
+   for(let z of [-2.97,-.39])box(x,0,z,.055,2.47,.055,dark);
+   box(x,2.45,-1.68,.06,.06,2.65,dark);
+   for(let j=0;j<4;j++)box(x+j*.04-.06,.04,-2.87+j*.047,.068,2.4,.18,cream,0);
+  }
+  for(let z of [-2.97,-.39])box(-.85,2.45,z,2.5,.06,.05,dark);
+  for(let x of [-2.64,.94]){pot(x,.02,-2.55,.32,.32,.52,teak);lantern(x,-2.54,1.42,.24)}
+  plant(2.57,-2.19,2.05);plant(-3.29,.48,1.5);
+  pool(-1.16,2.44,4.78,2.06);lounger(2.02,2.28);lounger(3.22,2.28);
+  for(let x of [-1.52,-.83,-.14])box(x,1.1,-3.11,.58,.86,.06,walnut);
+  for(let x of [-1.52,-.83,-.14]){
+   box(x,1.14,-3.065,.52,.78,.04,stone,0);
+   for(let i=0;i<9;i++)box(x+.07*Math.sin(i*.37),1.22+i*.072,-3.035,.32*Math.sin((i+1)*.31),.067,.015,i<4?aqua:'ae704a',0)
+  }
+  for(let j=0;j<9;j++)box(3.21,.01,-2.6+j*.12,.064,2.9,.15,cream,0);
+  box(2.35,0,-.42,1.69,.38,.96,cream,0);box(2.35,.38,-.76,1.69,.43,.25,cream,0);
+  pot(2.15,0,.55,.24,.43,.38,walnut);
+ }else if(scene===1){
+  wall(-3.45,-.65,.16,5.5);
+  for(let j=0;j<7;j++)box(-3.31,j*.42,-.65,.14,.4,5.42,j%2?'bba589':'c9b69f',0);
+  pot(-.86,0,.52,1.92,1.92,.13,'bda78d',0,56);
+  pot(-.86,.13,.52,1.68,1.78,.47,cream,0,56);
+  pot(-.86,.6,.52,1.57,1.57,.01,'3bafa5',2,56);
+  for(let j=0;j<5;j++)pot(-2.86,.04,-2.35+j*.98,.17,.15,.21,cream,4);
+  for(let i=0;i<3;i++){
+   pot(-2.52+i*.7,0,-1.96,.21,.25,.36+i*.11,stone);
+   pot(-2.52+i*.7,.36+i*.11,-1.96,.09,.09,.18,cream,4)
+  }
+  box(.34,.03,-2.85,2.75,.45,.53,walnut);
+  for(let j=0;j<4;j++)box(-.5+j*.54,.48,-2.85,.47,.17,.47,cream,0);
+  for(let z of [-1.89,.32]){
+   box(2.31,0,z,1.82,.68,.85,walnut);box(2.31,.68,z,1.98,.17,.94,cream,0);
+   box(2.31,.85,z,.62,.04,.95,'9aa689',3);box(3,.85,z,.34,.13,.7,cream,0)
+  }
+  plant(-2.66,-2.56,2.18);plant(3,2.89,1.7);plant(-3.05,2.92,1.6);
+  for(let i=0;i<3;i++)lantern(-1+i*.6,-1.72,1.8+i*.2,.23);
+  for(let i=0;i<4;i++)box(-.86,0,2.68+i*.27,2,.32-i*.08,.28,stone,0);
+ }else{
+  box(0,0,-2.64,5.94,.98,.83,walnut);box(0,.98,-2.64,6.08,.09,.94,cream,0);
+  for(let i=-14;i<=14;i++)box(i*.19,.03,-2.2,.056,.9,.04,teak);
+  box(0,1.95,-2.96,5.55,.07,.32,walnut);
+  for(let j=-5;j<=5;j++)pot(j*.48,2.02,-2.94,.106,.064,.16+.09*Math.cos(j),j%2?cream:aqua);
+  for(let x of [-1.67,1.67])box(x,0,.39,.22,.79,1.21,walnut);
+  box(0,.79,.39,4.85,.13,1.38,teak);
+  for(let x of [-1.79,-.61,.61,1.79])for(let s of [-1,1]){
+   let z=.39+s*1.07;
+   for(let a of [-.27,.27])for(let b of [-.24,.24])box(x+a,0,z+b,.052,.45,.052,walnut);
+   box(x,.45,z,.63,.1,.62,cream,0);box(x,.5,z+s*.29,.63,.51,.065,'b28b57',3);
+   pot(x,.92,.39+s*.4,.21,.235,.029,cream);pot(x+.28,.92,.39+s*.25,.055,.065,.16,gold);
+  }
+  for(let x of [-1.55,0,1.55]){lantern(x,.39,1.93,.42);pot(x,.92,.39,.08,.055,.19,'fcce71',4)}
+  for(let i=0;i<8;i++){
+   let x=-1.84+i*.52;
+   pot(x,1.07,-2.6,.082,.082,.32,i%2?'7a945d':'9d674b');
+   pot(x,1.39,-2.6,.082,.032,.08,cream)
+  }
+  for(let x of [-.73,.73]){
+   pot(x,.92,.39,.115,.09,.23,cream);
+   for(let i=0;i<7;i++){
+    let a=tau*i/7;
+    tri([x,1.13,.39],[x+.21*Math.cos(a),1.4,.39+.21*Math.sin(a)],[x+.15*Math.cos(a+.8),1.28,.39+.15*Math.sin(a+.8)],leaf)
+   }
+  }
+  plant(-3,-1.45,2.07);plant(3.04,2.74,1.83);
+  for(let x of [-2.95,-1.95,1.95,2.95])pot(x,0,3.42,.16,.16,.34,cream,4)
+ }
+ if(roof){
+  if(scene===0)box(0,3.13,-1.06,7.64,.12,5.24,'ab815a',3);
+  for(let i=-18;i<=18;i++)box(i*.207,3.26,-1.06,scene===0?.152:.088,.11,5.33,scene===1?'b8956e':teak);
+  if(scene===2)for(let i=-5;i<=5;i++)box(0,3.16,-1.06+i*.47,7.6,.09,.08,walnut)
+ }
+ box(0,-.87,0,160,.05,160,'247a81',2);
+ return new Float32Array(mesh)
+}
+function init(){
+ gl=c.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+ if(!gl)throw Error('WebGL2');
+ const g=gl,vs=`#version 300 es
+ layout(location=0) in vec3 p;
+ layout(location=1) in vec3 normal;
+ layout(location=2) in vec3 color;
+ layout(location=3) in float material;
+ uniform vec3 eye;uniform vec4 cam;uniform float aspect;uniform bool depth;
+ out vec3 P,N,C,S;flat out int M;
+ void main(){
+ vec3 light=normalize(vec3(-.65,1.,.55)),across=normalize(cross(vec3(0,1,0),light));
+ vec3 a=vec3(dot(p,across),dot(p,cross(light,across)),-dot(p,light))/9.;
+ S=.5+.5*a;P=p;N=normal;C=color;M=int(material);
+ if(depth){gl_Position=vec4(a,1.);return;}
+ float x=cos(cam.x),z=sin(cam.x),y=cos(cam.y),t=sin(cam.y);
+ vec3 right=vec3(x,0,-z),back=vec3(z*y,t,x*y);
+ vec3 q=p-eye;
+ vec3 v=vec3(dot(q,right)/aspect,dot(q,cross(back,right)),dot(q,back));
+ if(cam.w>.5)gl_Position=vec4(v.xy*cam.z,-v.z*1.001-.08,-v.z);
+ else gl_Position=vec4(v.xy*cam.z,-v.z/100.,1.);
+ }`;
+ const fs=`#version 300 es
+ precision highp float;
+ in vec3 P,N,C,S;flat in int M;
+ uniform bool night;uniform sampler2D shade;uniform vec3 eye;uniform vec4 cam;
+ out vec4 frag;
+ float hash(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+ void main(){
+ vec3 n=gl_FrontFacing?N:-N;
+ float d=max(0.,dot(n,normalize(vec3(-.65,1.,.55))));
+ float sun=1.;
+ if(min(S.x,S.y)>.001&&max(S.x,S.y)<.999){
+ sun=0.;
+ for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
+ sun+=step(S.z-.0014-.0018*(1.-d),texture(shade,S.xy+vec2(x,y)/1024.).r)/9.;
+ }}
+ vec3 base=C;
+ float grain=hash(floor(P.xz*135.+P.y*175.))-.5;
+ if(M==1)base*=.98+.06*sin(P.z*150.+sin(P.x*4.)*2.+P.y*92.)+.06*grain;
+ if(M==3)base*=.94+.12*grain+.055*sin(P.x*230.);
+ vec3 light=night?vec3(.29,.38,.52)+vec3(.22,.28,.35)*sun*d:vec3(.61,.66,.71)+vec3(.69,.61,.49)*sun*d;
+ if(night)light+=vec3(1.,.56,.21)*1.35*exp(-.14*dot(P.xz,P.xz))*(1.-smoothstep(2.6,3.5,P.y));
+ if(night){
+ vec3 glow=vec3(0.);
+ for(int i=-1;i<=1;i++){
+  vec3 delta=P-vec3(float(i)*1.6,2.,.22);
+  glow+=vec3(1.,.49,.13)*.75*max(.1,dot(n,normalize(delta)*-1.))/(.45+dot(delta,delta));
+ }
+ light+=glow;
+ }else light+=vec3(.12,.091,.052)*(1.-sun);
+ vec3 col=base*light*(.87+.13*n.y);
+ if(M==2){
+ float wave=sin(P.z*7.+2.*sin(P.x*2.8))+sin(P.x*5.2+P.z*5.7)+.4*sin(P.z*25.+P.x*3.);
+ col=mix(col,night?vec3(.04,.16,.22):vec3(.34,.75,.74),.21+.09*wave);
+ col+=vec3(.25,.34,.34)*smoothstep(1.8,2.5,wave)*sun*(night?.24:1.);
+ if(P.y<0.)col*=.73+.27*smoothstep(3.7,6.,max(abs(P.x),abs(P.z)));
+ }
+ if(M==4)col=night?vec3(1.,.78,.43):base;
+ col+=.028*grain;
+ float dist=cam.w>.5?length(eye-P):length(P.xz);
+ col=mix(col,night?vec3(.12,.23,.3):vec3(.79,.87,.86),smoothstep(7.,cam.w>.5?34.:12.,dist));
+ frag=vec4(col,1.);
+ }`;
+ function program(fragment){
+  const pr=g.createProgram();
+  for(const [type,src] of [[g.VERTEX_SHADER,vs],[g.FRAGMENT_SHADER,fragment]]){
+   let sh=g.createShader(type);g.shaderSource(sh,src);g.compileShader(sh);
+   if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh));
+   g.attachShader(pr,sh);g.deleteShader(sh)
+  }
+  g.linkProgram(pr);if(!g.getProgramParameter(pr,g.LINK_STATUS))throw Error(g.getProgramInfoLog(pr));return pr
+ }
+ const main=program(fs),depth=program('#version 300 es\nprecision highp float;void main(){}');
+ let size=0;
+ const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);
+ for(let i=0;i<4;i++){g.enableVertexAttribArray(i);g.vertexAttribPointer(i,i===3?1:3,g.FLOAT,false,40,i*12)}
+ const shadow=g.createTexture();g.bindTexture(g.TEXTURE_2D,shadow);
+ g.texImage2D(g.TEXTURE_2D,0,g.DEPTH_COMPONENT24,1024,1024,0,g.DEPTH_COMPONENT,g.UNSIGNED_INT,null);
+ for(const k of [g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST);
+ const fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb);
+ g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,shadow,0);g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);
+ g.enable(g.DEPTH_TEST);
+ build=()=>{
+  const verts=geometry();size=verts.length/10;g.bufferData(g.ARRAY_BUFFER,verts,g.STATIC_DRAW);
+  g.bindFramebuffer(g.FRAMEBUFFER,fb);g.viewport(0,0,1024,1024);g.clear(g.DEPTH_BUFFER_BIT);
+  g.useProgram(depth);g.uniform1i(g.getUniformLocation(depth,'depth'),1);g.drawArrays(g.TRIANGLES,0,size);g.bindFramebuffer(g.FRAMEBUFFER,null);
+ };
+ draw=()=>{
+  const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+  const r=Math.min(devicePixelRatio||1.5,2,1550/Math.max(w,h));
+  if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+  const aspect=w/h,inside=view===2;
+  g.viewport(0,0,c.width,c.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);
+  g.useProgram(main);const loc=k=>g.getUniformLocation(main,k);
+  g.uniform3fv(loc('eye'),inside?places[scene][2].slice(0,3):[0,1.1,0]);
+  g.uniform4f(loc('cam'),yaw,tilt,zoom*(inside?1.3*Math.min(1,aspect+.24):Math.min(1/5.35,aspect/6.1)),inside?1:0);
+  g.uniform1f(loc('aspect'),aspect);g.uniform1i(loc('night'),night?1:0);
+  g.drawArrays(g.TRIANGLES,0,size)
+ };
+ build()
+}
+let timer=0;
+function spin(on){
+ clearInterval(timer);timer=0;
+ $('isleSpin').setAttribute('aria-pressed',String(on));
+ $('isleSpin').textContent=on?'Pausar':'Giro 360°';
+ if(on)timer=setInterval(()=>{yaw+=.009;request()},40)
+}
+$('isleSpin').onclick=()=>spin(!timer);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)spin(false)});
+function request(){
+ if(active&&!frame)frame=requestAnimationFrame(()=>{frame=0;if(draw)draw()})
+}
+let stills;
+function preview(){
+ if(!stills)return;
+ $('isleStill').src=stills[scene];$('isleStill').alt=places[scene][0]+' em perspectiva';
+}
+async function fallback(){
+ panel.classList.add('static');c.hidden=true;$('isleFallback').hidden=false;
+ try{
+  const response=await fetch('colecao-v1.json');
+  if(!response.ok)throw Error();
+  stills=await response.json();preview()
+ }catch{ $('staticInfo').innerHTML='Prévia indisponível. <a href="#tour">Abrir o tour das acomodações</a>' }
+}
+function start(){
+ if(panel.classList.contains('static'))return;
+ active=true;
+ try{if(!gl)init();request()}catch(e){console.warn(e);gl=draw=build=null;fallback()}
+}
+function camera(i){
+ spin(false);view=i;zoom=1;roof=i!==1;
+ [yaw,tilt]=i===2?places[scene][2].slice(3):i===1?[.26,1.06]:[.59,.48];
+ views.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ c.setAttribute('aria-label',places[scene][0]+' · '+views[i].textContent+'. Arraste ou use as setas para girar.');
+ if(build)build();request()
+}
+function pick(i){
+ scene=i;preview();tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('isleTitle').textContent=places[i][0];$('isleCopy').textContent=places[i][1];
+ $('isleNo').textContent='0'+(i+1)+' / 03';
+ camera(0)
+}
+tabs.forEach((b,i)=>b.onclick=()=>pick(i));views.forEach((b,i)=>b.onclick=()=>camera(i));
+function move(dx,dy){
+ spin(false);
+ yaw-=dx;tilt=clamp(tilt+dy,view===2?-1.15:.06,1.51);request()
+}
+function scale(d){zoom=clamp(zoom+d,.75,1.9);request()}
+c.onpointerdown=e=>{if(!e.isPrimary)return;spin(false);c.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
+c.onpointermove=e=>{if(!drag||!e.isPrimary)return;move((e.clientX-drag[0])*.009,(e.clientY-drag[1])*.007);drag=[e.clientX,e.clientY]};
+c.onlostpointercapture=()=>drag=null;
+c.onkeydown=e=>{
+ const keys={ArrowLeft:()=>move(-.16,0),ArrowRight:()=>move(.16,0),ArrowUp:()=>move(0,.12),ArrowDown:()=>move(0,-.12),'+':()=>scale(.15),'-':()=>scale(-.15),Home:()=>camera(view)};
+ if(Object.hasOwn(keys,e.key)){e.preventDefault();keys[e.key]()}
+};
+$('isleIn').onclick=()=>scale(.15);$('isleOut').onclick=()=>scale(-.15);$('isleHome').onclick=()=>camera(view);
+function light(){night=document.body.classList.contains('night');request()}
+new MutationObserver(light).observe(document.body,{attributes:true,attributeFilter:['class']});
+new ResizeObserver(request).observe(c);
+c.addEventListener('webglcontextlost',e=>{e.preventDefault();spin(false);gl=draw=build=null});
+c.addEventListener('webglcontextrestored',start);
+pick(0);light();
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.isIntersecting)start();else {active=false;spin(false)}},{rootMargin:'0px'}).observe(panel);else start();
+})();
 </script></body></html>
