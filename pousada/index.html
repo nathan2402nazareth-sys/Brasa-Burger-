@@ -201,23 +201,29 @@ h1,h2,h3,.brand,#count,.choices button{font-family:"Baskerville","Iowan Old Styl
 @media(max-width:365px){.room .room-foot{flex-wrap:wrap}.room .room-foot .btn{min-width:100%;width:100%}}
 @media(min-width:801px) and (max-width:1100px){.room-foot .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){.hero-art,.hero-body,.pane,.gallery .photo{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="stylesheet" href="refugio.css"></head><body>
 <header class="hero" id="inicio">
 <div id="view" class="hero-art" aria-hidden="true"></div>
 <nav class="nav"><a href="#inicio" class="brand"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="M10 25a14 14 0 0128 0M24 1v5M12 4l3 5M3 13l5 3M36 4l-3 5M45 13l-5 3M1 27q8-5 16-1t16 0q7-4 14 0M4 34q6-4 13-1t16 0q6-3 11 0M12 39q11 6 23 0"/></svg>MARESIA</a><div class="navlinks" id="siteLinks"><a href="#tour">Tour 3D</a><a href="#islands">Coleção</a><a href="#acomodacoes">Acomodações</a><a href="#experiencias">Experiências</a><a href="#galeria">Galeria</a></div><a class="btn light" href="#reserva">Reservar <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a><button id="menuToggle" aria-controls="siteLinks" aria-label="Menu" aria-expanded="false"></button></nav>
-<div class="hero-body reveal"><div class="ey">Pousada boutique · Costa brasileira</div><h1>O mar.<br><i>E nada mais.</i></h1>
+<video id="filme" playsinline muted preload="none" aria-label="Filme conceitual da Villa Oceano"></video><div class="hero-body reveal"><div class="ey">Pousada boutique · Costa brasileira</div><h1>O mar.<br><i>E nada mais.</i></h1>
 <div class="hero-actions"><a class="btn light" href="#tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5"/></svg> Explorar em 3D</a><a href="#acomodacoes" class="suiteLink">Ver acomodações <span>↓</span></a></div></div>
-<div class="hero-bottom"><div class="carousel"><button id="hp" aria-label="Cenário anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button><button id="hn" aria-label="Próximo cenário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-7-7m7 7-7 7"/></svg></button><span id="count">01</span><i></i><span id="caption"></span></div><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div></div></header><div class="bookingbar"><label>CHEGADA<input id="inTop" type="date"></label><label>SAÍDA<input id="outTop" type="date"></label><label>HÓSPEDES<select id="guestsTop"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><button class="btn" id="search">Encontrar estadia</button></div><main><section class="section" id="tour"><div class="wrap">
+<div class="hero-bottom"><button id="replay" class="capsule">▷ Ver filme · 10 s</button><div class="carousel"><button id="hp" aria-label="Cenário anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4l7-7m-7 7 7 7"/></svg></button><button id="hn" aria-label="Próximo cenário"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16l-7-7m7 7-7 7"/></svg></button><span id="count">01</span><i></i><span id="caption"></span></div><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div></div></header><div class="bookingbar"><label>CHEGADA<input id="inTop" type="date"></label><label>SAÍDA<input id="outTop" type="date"></label><label>HÓSPEDES<select id="guestsTop"><option value="1">1 pessoa</option><option value="2" selected>2 pessoas</option><option value="3">3 pessoas</option><option value="4">4 pessoas</option></select></label><button class="btn" id="search">Encontrar estadia</button></div><main><section class="section" id="tour"><div class="wrap">
 <div class="section-head"><div><div class="ey">01 / Tour interativo</div><h2>Por dentro da <i>Maresia.</i></h2></div><p>Veja a fachada, abra o teto ou entre na acomodação. Alterne entre dia e noite em cada vista.<br><a class="collectionLink" href="#islands">Explorar os três projetos da coleção</a></p></div>
-<div id="choices" class="choices"></div><div class="explore">
+<div id="choices" class="choices"></div><div class="versions"><button id="live" aria-pressed="true">Tour livre 3D</button><button id="legacy" aria-pressed="false">Tour original</button></div><div class="explore">
 <div class="viewer" id="viewer">
 <div class="views" aria-label="Perspectiva da acomodação"><button data-v="0" aria-label="1 Exterior">1 · Exterior</button><button data-v="1" aria-label="2 Teto aberto">2 · Teto aberto</button><button data-v="2" aria-label="3 Primeira pessoa">3 · 1ª pessoa</button></div>
-<div class="world" id="world" hidden><canvas id="pano" tabindex="0" aria-label="Panorama em primeira pessoa. Esquerda e direita giram a vista. Cima e baixo mudam de ambiente."></canvas><div id="hotspots"></div><div class="jump"><button id="before" aria-label="Ponto anterior">‹</button><select id="place" aria-label="Ambiente do passeio"></select><button id="after" aria-label="Próximo ponto">›</button></div><div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button></div></div>
+<div id="realtime" hidden>
+<canvas id="explorer" tabindex="0" aria-label="Tour 3D. Arraste para olhar ao redor e use as setas para navegar."></canvas>
+<div id="legendas"></div>
+<div id="lens"><button aria-label="Aproximar a câmera" id="near">+</button><button aria-label="Afastar a câmera" id="far">−</button></div>
+<div id="orbit"><button aria-label="Girar à esquerda" id="backward">↶</button><button id="rotate360" aria-pressed="false">Giro 360°</button><button id="resetAngle">Restaurar</button><button aria-label="Girar à direita" id="forward">↷</button></div>
+<div id="wander" hidden><button id="retreat" aria-label="Recuar">↓</button><select id="location3d" aria-label="Ir para ambiente"></select><button id="advance" aria-label="Avançar">↑</button></div>
+</div><div class="world" id="world" hidden><canvas id="pano" tabindex="0" aria-label="Panorama em primeira pessoa. Esquerda e direita giram a vista. Cima e baixo mudam de ambiente."></canvas><div id="hotspots"></div><div class="jump"><button id="before" aria-label="Ponto anterior">‹</button><select id="place" aria-label="Ambiente do passeio"></select><button id="after" aria-label="Próximo ponto">›</button></div><div class="zoom"><button id="plus" aria-label="Aproximar">+</button><button id="minus" aria-label="Afastar">−</button></div></div>
 <button type="button" id="retryView" hidden>Tentar novamente</button><div id="loadStatus" role="status" hidden></div><div class="toolrow"><div class="clock"><button data-time="0" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></svg>Dia</button><button data-time="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></svg>Noite</button></div><button class="circle" id="expand" aria-label="Ampliar visualização"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
 <div id="turn" tabindex="0" role="group" aria-label="Maquete da acomodação. Use as setas para girar."><div id="object"></div></div>
 <div class="dock"><button aria-label="Girar para a esquerda" id="left">↶</button><button id="topView">Vista superior</button><button id="autoTurn" aria-pressed="false" hidden>Giro 360°</button><button id="front">Frente</button><button id="right" aria-label="Girar para a direita">↷</button></div></div>
 <div class="details"><div class="ey" id="size"></div><h3 id="roomTitle"></h3><p id="description"></p><button id="look" aria-label="Ampliar o ambiente"></button><div id="nightprice"></div><p id="capacityNote" role="status" hidden></p><button id="pick" class="btn">Escolher acomodação</button></div></div>
-<div class="hint"><span id="hint">Arraste a maquete para girar em 360°. Toque na foto para ampliar.</span><span>Maquetes e imagens ilustrativas</span></div>
+<div class="hint"><span id="hint">Arraste a maquete para girar em 360°. Toque na foto para ampliar.</span><span>Estudo visual · NN Solutions</span></div>
 <details id="walk"><summary>Caminhada livre pela Villa Oceano <span>+</span></summary><p>Use as setas para caminhar no modelo original simplificado. Este modo adicional requer WebGL.</p><iframe title="Caminhada livre pela Villa Oceano" id="walkframe"></iframe></details>
 </div></section><section id="islands" aria-labelledby="collectionTitle">
  <div class="wrap">
@@ -320,7 +326,7 @@ $('hp').onclick=()=>hero(-1);$('hn').onclick=()=>hero(1);hero(0);photo($('expArt
 let spinningActive=false,cur=2,time=0,rot=0,viewMode=0,serial=0,start=null;
 const model=$('object'),turn=$('turn'),viewer=$('viewer'),loaded=new Map();
 function preload(url){
- if(!loaded.has(url)){let img=new Image();img.src=url;loaded.set(url,img.decode().catch(()=>{loaded.delete(url);throw Error(url)}))}
+ if(loaded.size>=3&&!loaded.has(url))loaded.delete(loaded.keys().next().value);if(!loaded.has(url)){let img=new Image();img.src=url;loaded.set(url,img.decode().catch(()=>{loaded.delete(url);throw Error(url)}))}
  return loaded.get(url)
 }
 const spinFile=()=> 'giro'+cur+time+'.webp';
@@ -355,7 +361,7 @@ function expand(){
  }
  $('expand').setAttribute('aria-label',full?'Fechar ampliação':'Ampliar visualização');
  $('expand').innerHTML=full?'✕':expandIcon;
- const target=!full?$('expand'):!retryView.hidden?retryView:mode!==2?turn:
+ const target=!full?$('expand'):!$('realtime').hidden?$('explorer'):!retryView.hidden?retryView:mode!==2?turn:
   canvas.style.visibility==='hidden'?viewer.querySelector('[data-v="2"]'):canvas;
  target.focus({preventScroll:true})
 }
@@ -446,6 +452,7 @@ turn.addEventListener('keydown',stopSpin);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpin()});
 new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)stopSpin()}).observe(viewer);
 function paint(anim=true){
+ if(window.showLive?.())return;
  $('autoTurn').hidden=mode!==1;
  if(mode!==1)stopSpin();
  viewer.setAttribute('data-view',mode);
@@ -518,7 +525,7 @@ async function showPano(n){
 }
 function render(moving=false){
  if(canvas.style.visibility==='hidden'||!source||mode!==2||!canvas.clientWidth)return;
- const W=canvas.clientWidth,H=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1.25,(moving?530:1400)/Math.max(W,H)),w=Math.round(W*ratio),h=Math.round(H*ratio);
+ const W=canvas.clientWidth,H=canvas.clientHeight,ratio=Math.min(devicePixelRatio||1.25,(innerWidth<760?900:1280)/Math.max(W,H)),w=Math.round(W*ratio),h=Math.round(H*ratio);
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  const im=pc.createImageData(w,h),out=new Uint32Array(im.data.buffer),src=new Uint32Array(source.data.buffer);
  const sw=source.width,sh=source.height,cy=Math.cos(pitch),sy=Math.sin(pitch),f=Math.max(w*.48,h*.48)*zoom;
@@ -529,7 +536,7 @@ function render(moving=false){
  let a=(x-w/2)/f;
  let u=(u0+k*Math.atan2(a,b)+sw)%sw,v=sh*.5-k*Math.atan2(c,Math.sqrt(a*a+b*b));
  const ix=u|0,iy=Math.min(sh-1,Math.max(0,v|0)),offset=iy*sw+ix;
- if(moving){out[y*w+x]=src[offset];continue}
+ 
  const j=ix===sw-1?offset-ix:offset+1,next=iy<sh-1?sw:0;
  const fx=u-ix,fy=v-iy,aa=(1-fx)*(1-fy),bb=fx*(1-fy),cc=(1-fx)*fy,dd=fx*fy;
  const c0=src[offset],c1=src[j],c2=src[offset+next],c3=src[j+next];
@@ -617,7 +624,7 @@ $('gallery').onclick=e=>{const btn=e.target.closest('button');if(btn)gallery(+bt
 $('look').onclick=()=>gallery(cur+1);$('close').onclick=()=>$('modal').close();$('prev').onclick=()=>gallery(galleryIndex-1);$('next').onclick=()=>gallery(galleryIndex+1);
 $('modal').onkeydown=e=>{if(e.key==='ArrowLeft')gallery(galleryIndex-1);if(e.key==='ArrowRight')gallery(galleryIndex+1)};
 const mobile=document.querySelector('.mobile-res');
-function positionBar(){mobile.classList.toggle('hide',scrollY<innerHeight*.66||$('reserva').getBoundingClientRect().top<innerHeight||$('islands').getBoundingClientRect().bottom>40)}
+function positionBar(){mobile.classList.toggle('hide',scrollY<innerHeight*.66||$('reserva').getBoundingClientRect().top<innerHeight||viewer.getBoundingClientRect().bottom>60&&viewer.getBoundingClientRect().top<innerHeight||viewer.classList.contains('full'))}
 window.addEventListener('scroll',positionBar,{passive:true});positionBar();adjust();
 </script><script>
 (()=>{
@@ -946,4 +953,4 @@ c.addEventListener('webglcontextrestored',start);
 pick(0);light();
 if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{if(e.isIntersecting)start();else {active=false;spin(false)}},{rootMargin:'0px'}).observe(panel);else start();
 })();
-</script></body></html>
+</script><script src="experiencia.js"></script></body></html>
