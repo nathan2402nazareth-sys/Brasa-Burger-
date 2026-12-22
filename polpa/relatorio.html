@@ -1,0 +1,21 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Polpa Roxa • Testes</title><style>body{background:#fff8e9;color:#411032;max-width:850px;margin:5% auto;padding:18px;font:17px/1.6 system-ui}h1,h2{font-family:Georgia}td{border-top:1px solid #41103255;padding:12px 4px;vertical-align:top}img{max-width:100%}a{color:inherit}</style>
+<a href="./">← Abrir demonstração</a><h1>Polpa Roxa • Laboratório 3D</h1>
+<p>Cópia independente da <a href="https://polpa-roxa-nn.helpfulknot5.chatgpt.site/">Polpa Roxa</a>. Mantivemos a construção procedural da tigela, as receitas e o cardápio. Os tamanhos alteram o resumo e o preço. A representação da tigela é ilustrativa e não simula volumes reais.</p>
+<img src="desktop.jpg" alt="Vista frontal no Chromium">
+<h2>Construção e ajustes</h2><p>Revisamos a irregularidade da granola, o brilho das frutas e a distância entre camadas com cinco complementos. A iluminação de estúdio HDR, as sombras e o relevo procedural continuam ativos durante o giro. A cena usa materiais físicos com variação de rugosidade e de normais. A montagem usa trajetórias dirigidas, sem simular colisões individuais ou a viscosidade da polpa. Pode haver sobreposição. O resultado é uma ilustração 3D.</p>
+<p>O filme Tropical tem 9 segundos, 600 × 600 pixels, 16 quadros por segundo e cerca de 2,9 MB. A câmera começa acima da tigela, acompanha os ingredientes e aproxima a montagem. Ao sair do filme, o site mantém a seleção atual. A transição de luz do controle de noite pertence à cena interativa.</p>
+<h2>Testes em Chromium com SwiftShader</h2>
+<ul><li>Desktop 1360 × 820 — abertura automática sem som, pular, repetir e término do vídeo.</li><li>Celular emulado 390 × 844 — sem rolagem horizontal, movimento reduzido sem abertura automática. Toques nas receitas Tropical, Morango &amp; leite e Paçoca, cinco complementos e volumes de 300, 500 e 700 ml com valores de R$ 14, R$ 19 e R$ 24.</li><li>Vista frontal, superior, detalhe, separar, juntar e modo noturno. Quatro gestos de toque somaram mais de duas voltas.</li><li>Os dois botões de pedido abriram a prévia. Conferimos o endereço wa.me e o texto, sem envio ou destinatário pré-definido.</li></ul>
+<p>O desenho para em repouso. A resolução varia com tela e memória informada pelo navegador, sem redução ao arrastar. Agrupamos geometrias por material. Não havia GLB a comprimir. Sem WebGL há uma prévia SVG limitada. Não medimos FPS em aparelho físico nem validamos Safari. Fontes locais DM Sans e Fraunces sob OFL. Sem contratação ou uso de serviços pagos.</p>
+<h2>Ferramentas avaliadas</h2><table>
+<tr><td>Blender e Cycles</td><td>Blender 4.3.2 converteu o panorama de estúdio CC0 de Greg Zaal, Poly Haven, para RGBA16F. Cycles passou em teste de CPU neste ambiente. O filme foi renderizado com Three.js.</td></tr>
+<tr><td>Intel OpenImageDenoise</td><td>Indisponível no seletor do Cycles instalado.</td></tr>
+<tr><td>StableGen, Dream Textures e AI Render</td><td>Não identificados nos complementos ativos. Sem teste de geração.</td></tr>
+<tr><td>ComfyUI e ControlNet</td><td>Não foi identificado servidor de execução autorizado.</td></tr>
+<tr><td>Modly e 3D Gen Studio</td><td>Sem instalação local identificada. Licenças e custos externos não confirmados. Nenhum uso.</td></tr>
+<tr><td>TRELLIS.2, Hunyuan3D 2 e TripoSG</td><td>Sem pesos ou GPU NVIDIA local detectados. Nenhum download de modelos.</td></tr>
+<tr><td>Three.js</td><td>r170, MIT, servido localmente. Usado na tigela e no filme. Materiais procedurais em GLSL.</td></tr>
+<tr><td>Rapier e GSAP</td><td>Não instalados nem testados. Giro com inércia e camadas com amortecimento em JavaScript.</td></tr>
+<tr><td>FFmpeg</td><td>Codificação H.264 local com início rápido e sem áudio.</td></tr>
+<tr><td>Three.js Realism e Image-to-3D</td><td>Guias consultados para materiais, preservação, movimento e requisitos. Sem ComfyUI, não houve conversão por IA.</td></tr></table>
+</html>

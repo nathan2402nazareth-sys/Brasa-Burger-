@@ -1,0 +1,178 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Brasa • Smash Burger</title><meta name="theme-color" content="#110f0d"><link rel="preload" as="image" href="assets/brasa-food-grid.webp"><link rel="stylesheet" href="style.css?v=61"></head><body>
+<svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 15H3zM8 10V6a4 4 0 018 0v4"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 2 7.5v10L12 23l10-5.5v-10zM2 7.5 12 13l10-5.5M12 13v10M7 5l10 5.5"/></symbol>
+<symbol id="fire" viewBox="0 0 42 48"><path fill="currentColor" stroke="none" d="M19 1c3 11-11 16-9 25-3-2-4-6-4-8C-6 34 6 47 17 47c-7-8 3-12 5-19 7 6 10 13 3 19 17-3 19-21 11-31 0 5-2 8-5 9C35 15 28 6 19 1"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></defs></svg>
+<header><div class="wrap bar"><a href="#" class="logo"><svg><use href="#fire"/></svg>BRASA</a><nav><a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#cardapio" onclick="filterMenu('Combos')">Combos</a></nav><button class="sacola" onclick="cart()"><svg><use href="#bag"/></svg>Sacola <b id="count">0</b></button></div></header>
+<main id="inicio">
+<section class="hero wrap">
+<div class="visual"><div class="food photo-classic" id="pic"></div><div id="embers"></div><div class="note" id="note">Dose dupla!<svg viewBox="0 0 100 55"><path d="M3 4Q15 57 92 34m-17-9 18 9-13 16"/></svg></div></div>
+<div class="copy"><small id="tag"></small><h1 id="title"></h1><p id="desc"></p><div class="actions"><button class="solid" id="add"><svg><use href="#bag"/></svg>Adicionar <span id="price"></span></button><button class="outline" onclick="viewer()"><svg><use href="#cube"/></svg>Ver em 3D</button></div></div>
+<div class="bottom"><button onclick="slide(-1)" aria-label="Anterior"><svg style="transform:rotate(180deg)"><use href="#arr"/></svg></button><button onclick="slide(1)" aria-label="Próximo"><svg><use href="#arr"/></svg></button><strong id="pos"></strong><i></i>04<a href="#cardapio">Ver cardápio <svg style="transform:rotate(90deg)"><use href="#arr"/></svg></a></div></section>
+<section id="cardapio"><div class="wrap"><small>Da nossa chapa</small><h2>Cardápio</h2><div id="filters"></div><div id="grid"></div></div></section></main>
+<footer class="wrap">BRASA SMASH BURGER &nbsp; • &nbsp; Demonstração da NN Solutions. Produtos e preços ilustrativos.</footer>
+<dialog id="panel"><button class="close" aria-label="Fechar" onclick="panel.close()">×</button><div id="inside"></div></dialog><div id="toast" role="status"></div>
+<script>    const products=[
+      {id:"brasa-classico",name:"Brasa Clássico",category:"Smash burgers",tag:"O queridinho",description:"Pão brioche, smash 100 g, queijo prato, picles e molho da casa.",price:23.90,photo:"photo-single"},
+      {id:"duplo-brasa",name:"Duplo Brasa",category:"Smash burgers",tag:"Mais pedido",description:"Dois smashs, cheddar cremoso, picles e molho especial.",price:31.90,photo:"photo-classic"},
+      {id:"bacon-mel",name:"Bacon & Mel",category:"Smash burgers",tag:"Agridoce",description:"Dois smashs, bacon crocante com mel, cheddar e cebola caramelizada.",price:34.90,photo:"photo-bacon"},
+      {id:"portobello",name:"Portobello Melt",category:"Smash burgers",tag:"Sem carne",description:"Cogumelo grelhado, queijo, rúcula e molho de ervas no brioche.",price:29.90,photo:"photo-bacon"},
+      {id:"combo-duplo",name:"Combo Duplo Brasa",category:"Combos",tag:"Vai completo",description:"Duplo Brasa, batata palito e bebida lata 350 ml.",price:43.90,photo:"photo-classic"},
+      {id:"combo-bacon",name:"Combo Bacon & Mel",category:"Combos",tag:"Favorito da casa",description:"Bacon & Mel, batata palito e bebida lata 350 ml.",price:47.90,photo:"photo-bacon"},
+      {id:"batata-cheddar",name:"Batata com cheddar",category:"Acompanhamentos",tag:"Para dividir",description:"Batata dourada com cheddar cremoso e farofa de bacon.",price:19.90,photo:"photo-fries"},
+      {id:"onion-rings",name:"Anéis de cebola",category:"Acompanhamentos",tag:"Crocante",description:"Porção de anéis empanados, acompanha molho da casa.",price:17.90,photo:"photo-fries"},
+      {id:"refri",name:"Refrigerante lata",category:"Bebidas",tag:"350 ml",description:"Consulte os sabores disponíveis no estabelecimento.",price:6.00,photo:"photo-shake"},
+      {id:"milkshake",name:"Milk-shake de chocolate",category:"Bebidas",tag:"300 ml",description:"Bebida cremosa de chocolate com cobertura.",price:16.90,photo:"photo-shake"}
+    ];
+</script><script>const recipes=[[[0,-.68],[1,-.305],[2,-.08],[3,.06],[4,.20],[5,.35]],[[0,-.90],[1,-.525],[2,-.30],[1,-.092],[2,.133],[3,.273],[4,.413],[5,.563]],[[0,-.96],[1,-.585],[2,-.36],[1,-.152],[2,.073],[7,.28],[6,.505],[5,.723]]]
+let data;
+function mesh(id){
+const v=new DataView(data),verts=[],faces=[];
+const recipe=recipes[id];
+let o=0;
+while(o<data.byteLength){
+ let part=v.getUint8(o),steps=v.getUint16(o+1,true),n=v.getUint16(o+3,true),count=n*(steps+1);o+=5;
+ recipe.forEach(([type,z],l)=>{
+ if(part!==type)return;
+ const base=verts.length/11,rot=(l===3||l===4)&&type<3?.83:0,a=Math.cos(rot),b=Math.sin(rot);
+ for(let j=0;j<count;j++){
+ let k=o+j*12,x=v.getInt16(k,true)/12000,y=v.getInt16(k+2,true)/12000,nx=v.getInt8(k+6)/127,ny=v.getInt8(k+7)/127;
+ let r=v.getUint8(k+9),g=v.getUint8(k+10),blue=v.getUint8(k+11);
+ if(id===0&&type===2){g+=43;blue+=92}
+ verts.push(a*x-b*y,b*x+a*y,z+v.getInt16(k+4,true)/12000,a*nx-b*ny,b*nx+a*ny,v.getInt8(k+8)/127,r,g,blue,l-(recipe.length-1)/2,type);
+ if(j>=n){let p=j-n+base,q=(j%n===n-1?p-n+1:p+1);faces.push(p*9,q*9,(q+n)*9,p*9,(q+n)*9,(p+n)*9)}
+ }
+ });o+=count*12;
+}
+return [new Float32Array(verts),new Uint32Array(faces)]
+}
+function renderer(id,canvas,ctx){
+const [V,F]=mesh(id),A=new Float32Array(V.length/11*9);
+let img,Z,kind;
+return function draw(angle,tilt,gap){
+const ratio=Math.min(2.35,940/canvas.clientHeight),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
+if(!w||!h)return;
+if(!img||canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;img=ctx.createImageData(w,h);Z=new Float32Array(w*h);kind=new Uint8Array(w*h)}
+const D=img.data;D.fill(0);Z.fill(-10);
+const a=Math.cos(angle),b=Math.sin(angle),c=Math.cos(tilt),s=Math.sin(tilt),scale=Math.min(w*.303,h*.46/([1.36,1.58,1.68][id]+gap*(id===0?1.36:1.9)));
+for(let i=0,j=0;i<V.length;i+=11,j+=9){
+ let y=b*V[i]+a*V[i+1],z=V[i+2]+V[i+9]*gap*.54-.15;
+ A[j]=w*.5+scale*(a*V[i]-b*V[i+1]);A[j+1]=h*.5-scale*(s*y+c*z);A[j+2]=-c*y+s*z;
+ let nx=a*V[i+3]-b*V[i+4],ny=b*V[i+3]+a*V[i+4],nz=-c*ny+s*V[i+5];ny=s*ny+c*V[i+5];
+ let type=V[i+10],occlusion=1-(1-gap)*Math.min(.64,Math.max(0,(1.49-Math.sqrt(V[i]**2+V[i+1]**2))*.98))*(type===5?.03:type===0?.65:1);
+ let light=(.42+.65*Math.max(0,.54*nx+.63*ny+.56*nz)+.32*Math.max(0,-.86*nx+.24*ny+.26*nz))*occlusion;
+ A[j+3]=V[i+6]*light;A[j+4]=V[i+7]*light;A[j+5]=V[i+8]*light;
+ A[j+6]=nx;A[j+7]=ny;A[j+8]=nz;
+}
+ for(let t=0;t<F.length;t+=3){
+ let p=F[t],q=F[t+1],r=F[t+2],x=A[p],y=A[p+1],dx=A[q]-x,dy=A[q+1]-y,ex=A[r]-x,ey=A[r+1]-y,det=dx*ey-dy*ex;
+ if(det>=-.001)continue;
+ let x1=Math.max(0,Math.ceil(Math.min(x,A[q],A[r]))),x2=Math.min(w-1,Math.max(x,A[q],A[r])),y1=Math.max(0,Math.ceil(Math.min(y,A[q+1],A[r+1]))),y2=Math.min(h-1,Math.max(y,A[q+1],A[r+1]));
+ for(let Y=y1;Y<=y2;Y++)for(let X=x1;X<=x2;X++){
+ let u=((X-x)*ey-(Y-y)*ex)/det,l=(dx*(Y-y)-dy*(X-x))/det,m=1-u-l;
+ if(u<-.0001||l<-.0001||m<-.0001)continue;
+ let depth=m*A[p+2]+u*A[q+2]+l*A[r+2],idx=Y*w+X;if(Z[idx]>=depth)continue;
+ Z[idx]=depth;let k=idx*4;
+ let nx=m*A[p+6]+u*A[q+6]+l*A[r+6],ny=m*A[p+7]+u*A[q+7]+l*A[r+7],nz=m*A[p+8]+u*A[q+8]+l*A[r+8];
+ const type=V[p/9*11+10];kind[idx]=type;
+ let hash=Math.imul(idx^(idx>>>9),0x45d9f3b);hash=Math.imul(hash^(hash>>>16),0x45d9f3b);let noise=hash/4294967296;
+ let roughness=type===1?.22:type===5?.155:.045;
+ nx+=noise*roughness;ny+=roughness*((hash&1023)/1024-.5);
+ let norm=1/Math.sqrt(nx*nx+ny*ny+nz*nz+.00001);nx*=norm;ny*=norm;nz*=norm;
+ let gl=Math.max(0,nx*.43+ny*.46+nz*.777),rim=Math.max(0,-.81*nx+.39*ny+.43*nz);
+ gl*=gl;gl*=gl;gl*=gl;gl*=gl;rim*=rim;rim*=rim;rim*=rim;rim*=rim;
+ let gloss=(gl*26+gl*gl*gl*gl*91+rim*rim*89)*(type===0?.28:type===3?.52:type===1?1.72:type===5?1.46:1);
+ let grain=noise*(type===1?43:type===2?4:12);
+ D[k]=m*A[p+3]+u*A[q+3]+l*A[r+3]+grain+gloss;
+ D[k+1]=m*A[p+4]+u*A[q+4]+l*A[r+4]+grain+gloss*.88;
+ D[k+2]=m*A[p+5]+u*A[q+5]+l*A[r+5]+grain+gloss*.72;
+ D[k+3]=255
+ }
+ }
+ const far=Math.round(scale*.14)*w,near=Math.round(scale*.045)*w;
+ for(let j=far;j<w*h;j++){
+ if(Z[j]===-10)continue;
+ let shade=1-Math.min(.35,Math.max(0,Z[j-far]-Z[j]+.02)*.74)-Math.min(.22,Math.max(0,Z[j-near]-Z[j])*.8);
+ if(shade<1){D[j*4]*=shade;D[j*4+1]*=shade;D[j*4+2]*=shade}
+ }
+ ctx.putImageData(img,0,0)
+}
+}
+function render3D(id){
+ const canvas=$('model'),range=$('layers'),paint=renderer(id,canvas,canvas.getContext('2d'));
+ let angle=.04,tilt=.14,drag=null,raf,timer,start=performance.now();
+ const alive=()=>panel.open&&canvas.isConnected;
+ function draw(){if(alive())paint(angle,tilt,range.value/100)}
+ function interrupt(){cancelAnimationFrame(raf);clearTimeout(timer)}
+ function refresh(){interrupt();raf=requestAnimationFrame(draw)}
+ function animate(t){
+ if(!alive())return;
+ const p=Math.max(0,Math.min(1,(t-start-650)/1900));
+ if(p>0){range.value=Math.round(100*Math.sin(Math.PI*p/2)**2);angle=.04+.6*Math.sin(Math.PI*p);draw()}
+ if(p<1)raf=requestAnimationFrame(animate)
+ }
+ canvas.onpointerdown=e=>{interrupt();canvas.setPointerCapture(e.pointerId);drag=e};
+ canvas.onpointermove=e=>{if(drag){angle+=(e.clientX-drag.clientX)*.014;tilt=Math.min(1.16,Math.max(-.6,tilt+(e.clientY-drag.clientY)*.008));drag=e;refresh()}};
+ canvas.onlostpointercapture=()=>{drag=null;interrupt();draw()};
+ canvas.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();angle+=e.key==='ArrowLeft'?-.24:.24;refresh()}};
+ range.oninput=refresh;
+ for(const b of document.querySelectorAll('[data-gap]'))b.onclick=()=>{interrupt();range.value=b.dataset.gap;draw()};
+ const ro=new ResizeObserver(()=>draw());ro.observe(canvas);
+ const mo=new MutationObserver(()=>{if(!alive()){interrupt();ro.disconnect();mo.disconnect()}});
+ mo.observe(panel,{subtree:true,childList:true,attributes:true,attributeFilter:['open']});
+ if(!reduce)raf=requestAnimationFrame(animate)
+}
+</script><script>const $=id=>document.getElementById(id),panel=$('panel'),inside=$('inside'),money=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let index=0,order={},timer;
+try{order=JSON.parse(localStorage.getItem('brasa-demo-v2'))||{}}catch{}
+const featured=[1,2,0,6];
+function slide(step){
+ if(step)stopFilm()
+ index=(index+step+4)%4;let i=featured[index],p=products[i];
+ $('tag').textContent=[ 'Mais pedido','Agridoce','O queridinho','Para dividir'][index];
+ $('title').innerHTML=['Duplo <span>Brasa</span>','Bacon <span>& Mel</span>','Brasa <span>Clássico</span>','Fritas <span>Cheddar</span>'][index];
+ $('desc').textContent=p.description;
+ $('pic').className='food '+p.photo;
+ $('price').textContent=money(p.price);$('add').onclick=()=>add(i);
+ $('pos').textContent='0'+(index+1);document.body.style.setProperty('--pos',(index+1)*100/4+'%');
+ $('note').firstChild.nodeValue=['Dose dupla!','Bacon crocante!','Na medida!', 'Pra dividir!'][index];
+ $('title').style.fontSize=index===3?'min(12.8vw, 105px)':index===2?'min(13.5vw, 114px)':'';document.querySelector('.actions .outline').style.display=index===3?'none':'flex';
+ if(!reduce&&step)for(let el of [$('pic'),document.querySelector('.copy')])el.animate([{opacity:0,transform:'translateX('+step*25+'px)'},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'})
+}
+slide(0);
+let x0;document.querySelector('.visual').ontouchstart=e=>x0=e.touches[0].clientX;document.querySelector('.visual').ontouchend=e=>{let dx=x0-e.changedTouches[0].clientX;if(Math.abs(dx)>55)slide(Math.sign(dx))};
+for(let i=0;i<31;i++){let e=document.createElement('i');e.style.cssText='left:'+(Math.random()*24+(i%2?74:1))+'%;top:'+Math.random()*110+'%;animation-delay:-'+Math.random()*7+'s;scale:'+(Math.random()+.2);$('embers').append(e)}
+const cats=['Todos',...new Set(products.map(p=>p.category))];
+function icon(i){
+const paths={3:'M2 12a10 10 0 0 1 20 0Z M10 12l-2 9h8l-2-9 M6 9l2-2',7:'M14 10a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M11 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M15 9a6 6 0 1 1-5 9 M16 12a3 3 0 1 1-3 5',8:'M6 2h12l-1 2 2 3v13l-1 2H6l-1-2V7l2-3z M7 4h10 M5 8h14 M5 19h14 M10 15l4-3'};
+return '<div class="icon"><svg viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg></div>'
+}
+function filterMenu(cat){
+ $('filters').innerHTML=cats.map((c,i)=>'<button class="'+(c===cat?'on':'')+'" onclick="filterMenu(cats['+i+'])">'+c+'</button>').join('');
+ $('grid').innerHTML=products.map((p,i)=>cat!=='Todos'&&p.category!==cat?'':'<article>'+([3,7,8].includes(i)?icon(i):'<div class="food '+p.photo+'"></div>')+'<div><h3>'+p.name+'</h3><p>'+p.description+'</p><div class="line">'+money(p.price)+(i<3?'<button class="mini" onclick="viewer('+i+')">Ver 3D</button>':'')+'<button class="solid" aria-label="Adicionar '+p.name+'" onclick="add('+i+')">+</button></div></div></article>').join('')
+}
+filterMenu('Todos');
+document.querySelectorAll('a[href="#cardapio"]:not([onclick])').forEach(a=>a.onclick=()=>filterMenu('Todos'))
+function sync(){try{localStorage.setItem('brasa-demo-v2',JSON.stringify(order))}catch{}$('count').textContent=Object.values(order).reduce((a,b)=>a+b,0)}
+sync();
+function add(i,n=1){order[i]=(order[i]||0)+n;if(!order[i])delete order[i];sync();if(panel.open)return cart();$('toast').textContent='Adicionado!  Ver sacola →';$('toast').className='show';$('toast').onclick=cart;clearTimeout(timer);timer=setTimeout(()=>$('toast').className='',2700)}
+function show(html,cl=''){panel.className=cl;inside.innerHTML=html;if(!panel.open)panel.showModal();panel.scrollTop=0}
+panel.onclick=e=>{if(e.target===panel&& !panel.matches(':hover'))panel.close()}
+const items=()=>Object.keys(order),total=()=>money(items().reduce((s,i)=>s+order[i]*products[i].price,0));
+function cart(){
+ $('toast').className='';let html='<h2>Sua sacola</h2>';
+ if(!items().length)return show(html+'<p>Sua sacola está vazia.</p><button class="solid" onclick="panel.close();filterMenu(cats[0]);location.hash=\'cardapio\'">Ver cardápio</button>');
+ show(html+items().map(i=>'<div class="line"><div>'+products[i].name+'<em>'+money(order[i]*products[i].price)+'</em></div><button aria-label="Retirar um" class="qty" onclick="add('+i+',-1)">−</button>'+order[i]+'<button aria-label="Mais um" class="qty" onclick="add('+i+')">+</button></div>').join('')+'<div class="line">Subtotal <b>'+total()+'</b></div><button class="solid" onclick="summary()">Simular pedido pelo WhatsApp</button><button style="margin:20px auto 0" onclick="panel.close()">Continuar escolhendo</button>')
+}
+function summary(){show('<h2>Prévia do pedido</h2><p>Demonstração • Nenhuma mensagem será enviada.</p><textarea aria-label="Pedido" rows="7" readonly id="msg"></textarea><button class="solid" onclick="copyText(this)">Copiar pedido</button><button style="margin:18px auto 0" onclick="cart()">Voltar à sacola</button>');$('msg').value='Olá, Brasa! Gostaria de pedir\n\n'+items().map(i=>order[i]+' × '+products[i].name+' — '+money(products[i].price*order[i])).join('\n')+'\n\nSubtotal de '+total()}
+async function copyText(b){try{await navigator.clipboard.writeText($('msg').value);b.textContent='Pedido copiado!'}catch{$('msg').select();b.textContent='Selecione e copie o texto'}}
+function viewer(i=featured[index]){
+ const p=products[i];
+ const names=['Base de brioche',i===0?'Smash 100 g':'Smash bovino',i===0?'Queijo prato':'Cheddar','Picles',i===0?'Molho da casa':'Molho especial','Brioche dourado','Bacon com mel','Cebola caramelizada'];
+ const options=[0,1,2].map(k=>'<button aria-pressed="'+(k===i)+'" onclick="viewer('+k+')">'+['Clássico','Duplo','Bacon & Mel'][k]+'</button>').join('');
+ const layers=recipes[i].slice().reverse().map(([k])=>'<li>'+names[k]+'</li>').join('');
+ show('<div class="switch">'+options+'</div><div class="scene"><div><canvas id="model" tabindex="0" aria-label="'+p.name+' em 3D. Arraste ou use as setas para girar."></canvas><div class="bar3d"><button data-gap="0">Montado</button><input aria-label="Separar camadas" id="layers" type="range" min="0" max="100" value="0"><button data-gap="100">Camadas</button></div></div><div><h2>'+p.name+'</h2><small>Ingredientes</small><ol>'+layers+'</ol><p>Arraste para girar. Deslize a barra para abrir ou montar o lanche.</p><button class="solid" onclick="add('+i+')">Adicionar • '+money(p.price)+'</button></div></div>','view');
+ startViewer(i)
+}
+</script><script src="lab.js?v=61"></script></body></html>
