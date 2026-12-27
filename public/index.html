@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103d34"><title>NN Solutions • Central de Vendas</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#103d34;color:#fff;font:16px/1.5 system-ui;display:grid;place-items:center;min-height:100svh;padding:22px}form{width:min(100%,390px)}b{color:#cefa89;letter-spacing:2px}h1{font-size:32px;letter-spacing:-1.3px;margin:32px 0 6px}p{color:#c6dbd4;margin:0 0 28px}input,button{display:block;width:100%;padding:16px;border:0;border-radius:12px;font:inherit;margin:8px 0 15px}button{background:#cefa89;font-weight:bold;color:#103d34}small{display:block;color:#c6dbd4}output{display:block;color:#ffd3b7;margin-bottom:16px}</style>
+<form><b>NN · SOLUTIONS</b><h1>Central de vendas</h1><p>Acompanhe clientes, propostas e retornos.</p><input hidden autocomplete="username" value="NN"><label>Senha de acesso<input type="password" id="pw" autocomplete="current-password" required></label><button>Entrar →</button><output role="alert"></output><small>As fichas ficam neste navegador. Em Meus dados, importe sua lista ou salve uma cópia.</small></form>
+<script>
+const form=document.querySelector('form'),statusText=document.querySelector('output'),btn=document.querySelector('button');
+form.onsubmit=async e=>{
+e.preventDefault();btn.disabled=true;statusText.value='Abrindo…';
+try{
+const enc=new TextEncoder(),dec=new TextDecoder(),wc=crypto.subtle;
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const res=await fetch('./central.bin',{cache:'no-store'});
+if(!res.ok)throw Error();
+const buf=new Uint8Array(await res.arrayBuffer());
+const base=await wc.importKey('raw',enc.encode(document.querySelector('#pw').value.trim()),'PBKDF2',false,['deriveKey']);
+const derive=salt=>wc.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+const openBox=(k,b)=>wc.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12));
+const app=await openBox(await derive(buf.slice(0,16)),buf.slice(16)).catch(()=>{throw Error('senha')});
+const html=await new Response(new Blob([app]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+const db=await derive(enc.encode('NN-vendas-local-2026-v1')),slot='nn.crmv1.locked';
+let raw=localStorage.getItem(slot),pending=0,queue=Promise.resolve();
+window.initialNN=raw?dec.decode(await openBox(db,bytes(raw)).catch(()=>{throw Error('dados')})):null;
+window.saveNN=s=>{
+pending++;
+queue=queue.then(async()=>{
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const cipher=new Uint8Array(await wc.encrypt({name:'AES-GCM',iv},db,enc.encode(s)));
+const data=new Uint8Array(12+cipher.length);data.set(iv);data.set(cipher,12);
+let str='';for(let i=0;i<data.length;i+=8192)str+=String.fromCharCode(...data.subarray(i,i+8192));
+if(localStorage.getItem(slot)!==raw)throw Error();
+const next=btoa(str);localStorage.setItem(slot,next);raw=next
+}).catch(()=>window.warn()).finally(()=>pending--)
+};
+document.open();document.write(html);document.close();
+window.addEventListener('beforeunload',ev=>{if(pending){ev.preventDefault();ev.returnValue=''}});
+window.addEventListener('pageshow',ev=>{if(ev.persisted)location.reload()})
+}catch(err){statusText.value=err.message==='senha'?'Confira a senha e tente de novo.':err.message==='dados'?'Não foi possível ler as fichas. Os dados foram preservados.':'Falha ao abrir. Confira a conexão e use o Chrome atualizado com armazenamento permitido.';btn.disabled=false}
+};
+</script></html>
