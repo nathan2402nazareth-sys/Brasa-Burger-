@@ -1,0 +1,38 @@
+AURUM MOTORS — LABORATÓRIO DE VISUALIZAÇÃO · DEMONSTRAÇÃO 6.2
+Os modelos são obras digitais independentes, sem afiliação às marcas. Não são modelos oficiais de fábrica.
+
+Porsche 911 Carrera 4S — Karol Miklas (Lionsharp Studios)
+https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf
+CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Modelo fornecido através do catálogo Objaverse (Allen Institute for AI). Alterações: centralização, escala, orientação, acabamento de pintura, redução de polígonos, tratamento de mapa de textura e render de estúdio. O modelo GLB derivado permanece CC BY-SA 4.0.
+
+Bugatti Veyron 16.4 — Abdul.Hannan
+https://sketchfab.com/3d-models/bugatti-veyron-164-f5e9b76a11604276aacd468c8332f4ea
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Modelo fornecido através do catálogo Objaverse. Alterações: centralização, escala, orientação, acabamento de pintura, correção de geometria espelhada nas rodas, redução de polígonos, acabamento de alumínio e render de estúdio. O interior é parcial na origem.
+
+Ferrari 250 GTO — thomasvansteelandt
+https://sketchfab.com/3d-models/ferrari-250-gto-aaedcd7c994d4c2c81f1a1d1b22ae00d
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Modelo fornecido através do catálogo Objaverse. Alterações: centralização, escala, orientação, iluminação, otimização de texturas e render de estúdio. Pintura original texturizada preservada.
+
+Edição 4 — nova iluminação, materiais e enquadramento em perspectiva no Blender, redução de ruído e exportação WebP. Ajustes de materiais, câmera e iluminação no visualizador Three.js. As imagens do Porsche mantêm a licença CC BY-SA 4.0. As do Bugatti e da Ferrari mantêm CC BY 4.0.
+Referências de desempenho e de bagagem
+https://australiancar.reviews/_pdfs/Porsche_911Coupe-911Cabriolet_991_Brochure_201311.pdf#page=72
+https://dev.stuttcars.com/wp-content/uploads/2021/05/911-991.1-Carrera-2013-03-EN.pdf#page=49
+https://newsroom.bugatti.com/press-releases/407-kmh-a-milestone-in-automotive-history
+https://www.engineindetail.com/pa/bugatti-veyron-16-4-2005
+https://www.ferrari.com/en-EN/auto/250-gto
+https://www.cmc-modelcars.de/wp-content/uploads/2020/01/CMC-Katalog2020-EN-web.pdf#page=40
+
+Edição 5
+Novo cenário e iluminação de showroom no Blender, reflexos no piso, revisão de vidros, borracha e metal, tratamento de ruído, duas resoluções WebP. Os arquivos 3D derivados agrupam as peças estáticas por material e usam KHR_mesh_quantization. Permanecem válidas as autorias e licenças de cada carro indicadas acima, inclusive a CC BY-SA 4.0 do Porsche. O painel de cada cabine é uma ilustração gerada por IA.
+
+Edição 6
+Novo enquadramento calculado por ângulo, giro contínuo no modelo, fundo de showroom renderizado no Blender e sombras de contato. Permanecem as licenças da edição anterior.
+
+Correção 6.1
+Bugatti com índices de 16 bits e ajuste dos materiais de vidro. Ferrari com separação das superfícies de vidro e revisão das texturas. A geometria e as licenças foram preservadas.
+
+Edição 6.2
+Bugatti Veyron 16.4 de Abdul.Hannan (CC BY 4.0) com superfícies suavizadas, arcos de roda remodelados, novas lentes, lanternas e detalhes nas rodas. Revisão dos reflexos e das 36 vistas de estúdio.

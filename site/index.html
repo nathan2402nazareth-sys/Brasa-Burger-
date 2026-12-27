@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111211">
+<meta name="description" content="Aurum Motors é uma demonstração original de showroom digital automotivo, com catálogo, comparação e exploração visual interativa.">
+<title>Aurum Motors | Showroom digital</title>
+<link rel="preload" as="image" href="assets/hero-day.webp" media="(min-width:701px)"><link rel="preload" as="image" href="assets/hero-mobile.webp" media="(max-width:700px)">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="real-cars.css"><script type="module" src="real-cars.js"></script><script defer src="app.js"></script><script type="module" src="three-entry.js"></script>
+</head>
+<body>
+<a class="skip" href="#estoque">Pular para estoque</a>
+<header id="topbar"><a class="brand" href="#inicio" aria-label="Aurum Motors, início"><span class="mark">A</span><span>AURUM <small>MOTORS</small></span></a><nav id="nav" aria-label="Navegação"><a href="#estoque">Estoque</a><a href="#showroom-real">Showroom 3D</a><a href="#showroom">Galeria S1</a><a href="#experiencia">Experiência</a></nav><div class="nav-actions"><button class="icon-btn saved-nav" id="savedNav" aria-label="Meus favoritos">♡ <span id="savedCount">0</span></button><button class="btn btn-outline small" data-visit>Agendar visita</button><button class="icon-btn mobile-menu" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button></div></header>
+<main id="inicio">
+<section class="hero hero-day" aria-labelledby="heroTitle">
+<div class="hero-image" id="heroImage"></div><div class="hero-shade"></div>
+<div class="hero-content"><p class="eyebrow"><span></span> CURADORIA AUTOMOTIVA</p><h1 id="heroTitle">Por dentro de<br> <em>cada máquina.</em></h1><p>Explore Porsche, Bugatti e Ferrari em 360° ou compare os modelos do nosso estoque demonstrativo.</p><div class="hero-actions"><a class="btn" href="#showroom-real">Explorar em 360°</a><a class="btn btn-glass hero-stock" href="#estoque">Ver estoque</a><button class="btn btn-glass" id="filmOpen"><span class="play-icon">▶</span> Assistir apresentação</button></div><div class="hero-foot"><span>EM DESTAQUE</span><b id="heroModel">Aurum S1 Grand Touring</b><span id="heroSub">2026 · Coupé · 420 cv</span></div></div>
+<div class="hero-pager" aria-label="Destaques"><button class="hero-dot active" aria-pressed="true" aria-label="Aurum S1" data-slide="0"></button><button class="hero-dot" aria-pressed="false" aria-label="Aurum X7" data-slide="1"></button><button class="hero-dot" aria-pressed="false" aria-label="Aurum E4" data-slide="2"></button></div><a class="hero-scroll" href="#estoque" aria-label="Descer para estoque">↓</a>
+</section>
+<section class="trust shell" aria-label="Recursos do showroom"><div><span>◉</span><div><b>Showroom 3D</b><small>Explore o veículo em tempo real</small></div></div><div><span>◇</span><div><b>Seleção transparente</b><small>Fichas técnicas comparáveis</small></div></div><div><span>◎</span><div><b>Atendimento sob medida</b><small>Experiência demonstrativa</small></div></div></section>
+<section id="showroom-real" class="section real-section" aria-labelledby="real-title">
+ <div class="shell">
+  <div class="section-heading"><div><p class="eyebrow">COLEÇÃO DE ÍCONES</p><h2 id="real-title">Três ícones em 360°.</h2></div><p>Arraste para girar e toque nos pontos para explorar cada detalhe. Entre na cabine para ver o painel de perto.</p></div>
+  <div class="real-car-tabs" role="group" aria-label="Escolha um automóvel">
+   <button class="real-car-tab" data-real-car="porsche" aria-pressed="true"><img loading="lazy" decoding="async" src="assets/cars/porsche/v03.webp" alt=""><span><b>Porsche</b><small>911 Carrera 4S</small></span></button>
+   <button class="real-car-tab" data-real-car="bugatti" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/cars/bugatti/v03.webp" alt=""><span><b>Bugatti</b><small>Veyron 16.4</small></span></button>
+   <button class="real-car-tab" data-real-car="ferrari" aria-pressed="false"><img loading="lazy" decoding="async" src="assets/cars/ferrari/v03.webp" alt=""><span><b>Ferrari</b><small>250 GTO</small></span></button>
+  </div>
+  <div class="real-car-layout">
+   <div class="real-stage">
+    <div class="real-stage-top"><span class="real-mode" id="real-mode">Aurum · 360°</span><span class="real-angle" id="real-angle">30°</span></div>
+    <div id="real-viewport" class="real-viewport" tabindex="0" aria-label="Arraste para girar o carro, use as setas para mudar o ângulo.">
+      <img loading="lazy" decoding="async" draggable="false" id="real-frame" src="assets/cars/porsche/v03.webp" alt="Porsche 911 Carrera 4S em estúdio">
+      <div id="real-renderer" class="real-renderer" hidden></div>
+      <div id="markers" aria-label="Detalhes do veículo">
+<button class="pin" data-part="motor" aria-label="Motor">+</button>
+<button class="pin" data-part="boot" aria-label="Porta-malas">+</button>
+<button class="pin" data-part="wheel" aria-label="Rodas">+</button>
+<button class="pin" data-part="seat" aria-label="Conheça por dentro">+</button></div>
+<span class="real-feedback" id="real-hint">Arraste para girar</span>
+    </div>
+    <div class="real-bottom"><button id="real-prev" aria-label="Girar para esquerda">‹</button><input id="real-slider" type="range" min="0" max="350" step="10" value="30" aria-label="Ângulo do veículo"><button id="real-next" aria-label="Girar para direita">›</button></div>
+    <div class="explore-tools">
+      <button id="inside"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M2 11h7m6 0h7M12 15v7"/></svg>Conheça por dentro</button>
+      <button id="pin-toggle" aria-pressed="true">Pontos</button>
+    </div>
+    <div id="quick" aria-label="Detalhes"><button data-part="motor">Motor</button><button data-part="wheel">Rodas</button><button data-part="boot">Porta-malas</button></div>
+    <div id="part-panel" hidden><div aria-live="polite"><strong id="part-name"></strong><p id="part-note"></p></div><button id="part-close" aria-label="Fechar detalhe">×</button></div>
+    <div class="quality"><label for="quality">Qualidade</label><select id="quality"><option value="high" selected>Alta fixa</option><option value="low">Econômica fixa</option></select><span id="q-note"></span></div>
+   </div>
+   <aside class="real-aside">
+      <div class="real-info"><p class="real-overline" id="real-tag">ESPORTIVO · ALEMANHA</p><h3 id="real-name">Porsche 911 Carrera 4S</h3><p class="real-description" id="real-description" aria-live="polite">O perfil clássico do 911, os faróis característicos e a carroceria de contornos precisos.</p></div>
+      <div><p class="real-overline">VISTAS</p><div class="real-cam-buttons"><button data-real-angle="30" aria-pressed="true">Perspectiva</button><button data-real-angle="0" aria-pressed="false">Frente</button><button data-real-angle="90" aria-pressed="false">Lateral</button><button data-real-angle="180" aria-pressed="false">Traseira</button></div></div>
+      <div><p class="real-overline">CONTROLES</p><div class="real-controls-row"><button class="real-btn" id="real-zoom-out" aria-label="Afastar">−</button><button class="real-btn" id="real-zoom-in" aria-label="Aproximar">+</button><button class="real-btn" id="real-orbit" aria-pressed="false">Giro auto</button><button class="real-btn" id="real-reset">Restaurar</button></div></div>
+      <div><p class="real-overline">DETALHES EM ZOOM</p><div class="real-detail-buttons"><button class="real-btn" data-real-detail="lights">Faróis</button><button class="real-btn" data-real-detail="wheels">Rodas</button><button class="real-btn" data-real-detail="rear">Lanternas</button></div></div><button class="real-btn primary" id="real-load">Ativar 3D livre</button>
+      <div class="real-paint" id="real-paint" hidden><p class="real-overline">PINTURA DO MODELO</p><div class="real-swatches" id="real-swatches"></div></div>
+      <p class="real-status" id="real-status" role="status">Carregamento sob demanda. A resolução permanece fixa durante o giro.</p>
+   </aside>
+  </div>
+  <dialog id="cabin" aria-labelledby="cab-title">
+<div class="cab-head"><div><small>INTERIOR ILUSTRATIVO</small><h3 id="cab-title"></h3></div><button id="cab-close" aria-label="Fechar cabine">×</button></div>
+<div id="cab-view" tabindex="0" aria-label="Deslize para os lados ou use as setas do teclado"><div id="panorama"></div></div>
+<div class="cab-controls"><button data-look=".235">Volante</button><button data-look=".5">Console</button><button data-look=".78">Passageiro</button><button id="wide">Visão geral</button></div>
+<p id="cab-info"></p><small>Deslize para explorar o painel. Imagem gerada por IA. Alguns detalhes podem diferir do modelo real.</small>
+</dialog>
+<p class="real-foot">Visualizações digitais de demonstração, sem vínculo com as fabricantes. Detalhes e acabamento podem diferir dos automóveis de fábrica. <a id="real-credit" href="https://sketchfab.com/3d-models/free-porsche-911-carrera-4s-d01b254483794de3819786d93e0e1ebf" target="_blank" rel="noopener">Modelo de Karol Miklas / Lionsharp Studios · CC BY-SA 4.0</a> · <a href="assets/cars/CREDITOS.txt" target="_blank">Créditos e modificações</a>.</p>
+ </div>
+</section>
+
+<section id="showroom3d" class="section showroom3d reveal" aria-labelledby="threeTitle">
+<div class="shell"><div class="section-heading"><div><p class="eyebrow">EXPERIÊNCIA TRIDIMENSIONAL</p><h2 id="threeTitle">O carro, nas suas mãos.</h2></div><p>Gire, aproxime e abra componentes do S1 Concept. Cada peça se move em tempo real.</p></div>
+<div class="three-layout">
+<div class="three-viewport">
+<div class="three-toolbar"><span class="three-live"><span></span> MODELO 3D INTERATIVO</span><div class="three-quick"><button class="three-button" id="threeZoomOut" aria-label="Afastar modelo 3D">−</button><button class="three-button" id="threeZoomIn" aria-label="Aproximar modelo 3D">+</button><button class="three-button" id="threeReset" title="Restaurar veículo">↺ Restaurar</button></div></div>
+<div id="threeCanvas" class="three-canvas" role="group" aria-label="Modelo tridimensional do automóvel. Arraste para orbitar, use as setas ou os botões de câmera.">
+<div id="threePoster" class="three-poster"><img loading="lazy" decoding="async" src="assets/s1.webp" alt="Imagem ilustrativa do carro S1"><div><button id="threeStart" class="btn">Carregar experiência 3D</button><span id="threeLoading">Visualizador em tempo real · carregamento sob demanda</span></div></div>
+<div id="threeView" class="three-view" tabindex="0" hidden aria-label="Visor WebGL. Use as setas para mudar a perspectiva."></div>
+<div class="three-overlay" id="threeOverlay" hidden><span>ARRASTE PARA GIRAR</span><span>PINÇA / SCROLL PARA APROXIMAR</span></div>
+</div>
+<div class="three-camera" role="group" aria-label="Posições de câmera"><button data-camera="hero" class="active">Perspectiva</button><button data-camera="front">Frente</button><button data-camera="side">Lateral</button><button data-camera="rear">Traseira</button><button data-camera="top">Superior</button><button data-camera="cabin">Cabine</button></div>
+</div>
+<aside class="three-controls" aria-label="Configuração do veículo">
+<div class="three-config-title"><span>S1 CONCEPT</span><h3>Personalize.<br>Explore. Descubra.</h3></div>
+<div class="three-control-block"><div class="three-label"><b>Cor da carroceria</b><span id="threeColorName">Prata grafite</span></div><div class="three-swatches"><button data-three-color="silver" style="--paint:#80868d" aria-label="Prata grafite" aria-pressed="true"></button><button data-three-color="champagne" style="--paint:#c6b49a" aria-label="Champagne" aria-pressed="false"></button><button data-three-color="blue" style="--paint:#30618b" aria-label="Azul atlântico" aria-pressed="false"></button><button data-three-color="red" style="--paint:#892e36" aria-label="Vermelho escuro" aria-pressed="false"></button><button data-three-color="black" style="--paint:#2a2e33" aria-label="Preto metálico" aria-pressed="false"></button></div></div>
+<div class="three-control-block"><div class="three-label"><b>Componentes móveis</b></div><div class="three-actions"><button data-three-action="left" aria-pressed="false"><span>◧</span> Porta esquerda</button><button data-three-action="right" aria-pressed="false"><span>◨</span> Porta direita</button><button data-three-action="hood" aria-pressed="false"><span>⌃</span> Capô</button><button data-three-action="trunk" aria-pressed="false"><span>⌄</span> Porta-malas</button><button data-three-action="lights" aria-pressed="true"><span>☼</span> Faróis</button><button data-three-action="wheels" aria-pressed="false"><span>⟳</span> Rodas</button></div></div>
+<div class="three-control-block"><div class="three-label"><b>Apresentação</b></div><div class="three-actions"><button data-three-action="orbit" aria-pressed="false">⟳ Giro automático</button><button data-three-action="night" aria-pressed="false">☾ Modo noturno</button><button data-three-action="explode" aria-pressed="false">✦ Visão de peças</button><button data-three-action="tour" aria-pressed="false">▶ Tour animado</button></div></div>
+<p class="three-note" id="threeStatus" role="status">Modelo geométrico conceitual original. As imagens fotográficas continuam disponíveis abaixo.</p>
+</aside></div>
+</div></section>
+<section id="estoque" class="section shell reveal">
+<div class="section-heading"><div><p class="eyebrow">A COLEÇÃO</p><h2>Escolha o que<br class="mobile-break"> move você.</h2></div><p>Uma seleção de veículos conceito, com estilos e tecnologias para diferentes momentos.</p></div>
+<div class="filter-panel"><div class="search-field"><span aria-hidden="true">⌕</span><input id="search" placeholder="Buscar modelo ou característica" aria-label="Buscar veículo"></div><select id="bodyFilter" aria-label="Carroceria"><option value="all">Todas as carrocerias</option><option value="Coupé">Coupé</option><option value="SUV">SUV</option><option value="Crossover">Crossover</option></select><select id="fuelFilter" aria-label="Motorização"><option value="all">Todas as motorizações</option><option>Gasolina</option><option>Híbrido</option><option>Elétrico</option></select><select id="sort" aria-label="Ordenar"><option value="featured">Destaques</option><option value="low">Menor preço ilustrativo</option><option value="high">Maior preço ilustrativo</option><option value="power">Maior potência</option></select><button class="btn-text" id="clearFilters">Limpar</button></div>
+<div class="inventory-meta"><span id="results" aria-live="polite">3 veículos</span><label class="toggle"><input type="checkbox" id="favoritesOnly"> Somente favoritos</label></div>
+<div id="inventory" class="inventory-grid"></div>
+<div class="notice">Veículos, valores e características fictícios para fins de demonstração.</div>
+</section>
+<section id="showroom" class="showroom-section section reveal">
+<div class="shell"><div class="section-heading"><div><p class="eyebrow">GALERIA FOTORREALISTA</p><h2>Veja de todos<br> os ângulos.</h2></div><p>Compare múltiplas perspectivas fotorrealistas e descubra o interior em detalhes.</p></div>
+<div class="studio">
+<div class="stage-panel"><div class="stage-top"><span class="studio-tag">S1 GRAND TOURING</span><div class="seg dark"><button id="exteriorBtn" class="active">Exterior</button><button id="interiorBtn">Interior</button></div></div>
+<div class="stage" id="stage" tabindex="0" role="group" aria-label="Visualizador ilustrativo do veículo. Use as setas para girar, deslize horizontalmente ou use os botões.">
+<div id="vehicleView" class="vehicle-view"><img loading="lazy" decoding="async" id="frameImage" src="assets/angle-0.webp" alt="Vista frontal do veículo conceito S1"></div>
+<div class="stage-vignette"></div><div id="hotspots" class="hotspots"><button data-hot="light" style="--x:33%;--y:53%" aria-label="Detalhe da iluminação">+</button><button data-hot="wheel" style="--x:63%;--y:72%" aria-label="Detalhe das rodas">+</button><button data-hot="body" style="--x:51%;--y:33%" aria-label="Detalhe da carroceria">+</button></div>
+<div class="stage-caption" id="stageCaption">Arraste para explorar o exterior · 12 ângulos ilustrativos</div><div id="hotTip" class="hot-tip" hidden></div></div>
+<div class="stage-bottom"><div class="range-row"><button class="icon-btn" id="prevAngle" aria-label="Ângulo anterior">‹</button><input id="rotation" type="range" min="0" max="11" value="0" step="1" aria-label="Girar ângulo"><button class="icon-btn" id="nextAngle" aria-label="Próximo ângulo">›</button><b id="deg">0°</b></div><div class="stage-tools"><button class="tool" id="autoRotate" aria-pressed="false">▶ Giro</button><button class="tool" id="zoom" aria-pressed="false">⊕ Aproximar</button><button class="tool" id="night" aria-pressed="false">☾ Luz baixa</button><button class="tool" id="hotToggle" aria-pressed="true">✦ Detalhes</button><button class="tool" id="fullscreen">⛶ Expandir</button></div></div></div>
+<aside class="config"><p class="eyebrow">VEÍCULO CONCEITO</p><h3>Aurum S1<br>Grand Touring</h3><p class="dim">Linhas fluidas, acabamento metálico e uma cabine orientada à experiência.</p><div class="specs"><div><b>420 <small>cv</small></b><span>Potência</span></div><div><b>3.8 <small>s</small></b><span>0–100 km/h*</span></div><div><b>8 <small>marchas</small></b><span>Automático</span></div><div><b>AWD</b><span>Tração integral</span></div></div><p class="label">Simulação de acabamento <span id="colorName">Grafite</span></p><div class="swatches" role="group" aria-label="Simulação de acabamento"><button style="--swatch:#8a8b8a" data-finish="graphite" class="active" aria-label="Grafite" aria-pressed="true"></button><button style="--swatch:#436e8a" data-finish="blue" aria-label="Azul aço" aria-pressed="false"></button><button style="--swatch:#97826b" data-finish="bronze" aria-label="Bronze" aria-pressed="false"></button><button style="--swatch:#393b3d" data-finish="black" aria-label="Preto" aria-pressed="false"></button></div><p class="notice inline">*Especificações e acabamentos ilustrativos. A galeria usa imagens; o visualizador 3D geométrico está acima.</p><button class="btn full" data-detail="s1">Ver ficha completa</button></aside></div>
+</div></section>
+<section id="experiencia" class="section shell reveal"><div class="inside-grid"><div class="inside-photo" role="img" aria-label="Interior conceitual de um automóvel premium"></div><div class="inside-copy"><p class="eyebrow">POR DENTRO</p><h2>Design que se sente.</h2><p>Explore uma cabine conceito e conheça a disposição do painel, o acabamento e os materiais que compõem a experiência.</p><button class="btn btn-outline" id="exploreInterior">Explorar interior</button></div></div><div class="service-grid"><article><h3>Encontre seu perfil</h3><p>Filtre a seleção para encontrar o estilo, a motorização e a faixa que fazem sentido.</p><a href="#estoque" class="inline-link">Explorar a coleção</a></article><article><h3>Compare com clareza</h3><p>Coloque até três veículos lado a lado e confira as diferenças em uma visão única.</p><button class="inline-link" id="compareShortcut">Abrir comparação</button></article><article><h3>Experimente a jornada</h3><p>Simule o agendamento de uma visita para entender como o atendimento poderia funcionar.</p><button class="inline-link" data-visit>Simular visita</button></article></div></section>
+<section class="contact-section"><div class="shell contact-content"><div><p class="eyebrow">EXPERIÊNCIA PRESENCIAL</p><h2>Seu próximo passo<br> começa aqui.</h2><p>Conheça o fluxo de atendimento em um ambiente demonstrativo.</p></div><button class="btn" data-visit>Simular agendamento</button></div></section>
+</main>
+<footer class="shell"><a class="brand" href="#inicio"><span class="mark">A</span><span>AURUM <small>MOTORS</small></span></a><p>Uma demonstração conceitual de showroom automotivo.<br>Desenvolvido pela NN Solutions. Não representa uma concessionária real.</p><a href="#inicio" class="inline-link">Voltar ao topo ↑</a></footer>
+<div id="compareBar" class="compare-bar" hidden><div><b id="compareCount">0 veículos</b><small>Selecionados para comparar</small></div><div id="compareChips"></div><button id="clearCompare" class="btn-text">Limpar</button><button id="openCompare" class="btn small">Comparar</button></div>
+<div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+<dialog id="modal"><div class="modal-head"><div><p class="eyebrow" id="modalKicker"></p><h2 id="modalTitle"></h2></div><button class="icon-btn modal-close" id="closeModal" aria-label="Fechar">×</button></div><div id="modalBody"></div></dialog>
+</body></html>

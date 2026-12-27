@@ -1,0 +1,7 @@
+Aurum Motors • versão 6.2
+Para hospedar, sirva a raiz deste pacote em um servidor estático. Na seção “Três ícones em 360°”, o 3D começa a carregar perto da área visível. O modo contínuo usa WebGL e baixa somente o carro selecionado. A opção de qualidade mantém a mesma resolução enquanto o carro gira e quando está parado. Use a pinça, os botões de zoom ou o modo livre para ver outros detalhes.
+A prévia em HTML traz os modelos incorporados e usa descompactação gzip do navegador. Durante a carga ou sem suporte gráfico, a sequência alternativa oferece 36 vistas por carro. A galeria separada do S1 continua com 12 fotos.
+Os interiores panorâmicos são ilustrações geradas com IA. O catálogo Aurum, os valores e o agendamento são de demonstração. Créditos e licenças em assets/cars/CREDITOS.txt.
+
+Edição 6.2
+Bugatti Veyron 16.4 de Abdul.Hannan (CC BY 4.0) com superfícies suavizadas, arcos de roda remodelados, novas lentes, lanternas e detalhes nas rodas. Revisão dos reflexos e das 36 vistas de estúdio.
